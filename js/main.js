@@ -582,8 +582,6 @@ form.addEventListener('submit', async (e) => {
 
 
 
-
-
 // ==========================================
   // 6. VISOR AMPLIADO (LIGHTBOX) PARA LA GALERÍA
   // ==========================================
@@ -650,19 +648,43 @@ form.addEventListener('submit', async (e) => {
   }
   
   
-  
-  
-  
-  // ==========================================
-// GOATCOUNTER - ESTADÍSTICAS DE ALEBO
+
+// ==========================================
+// GOATCOUNTER - CONTADOR PÚBLICO ALEBO
 // ==========================================
 (function () {
-    if (document.querySelector('script[data-goatcounter]')) return;
+    const footer = document.querySelector('.footer-bottom');
+    if (!footer) return;
 
-    const script = document.createElement('script');
-    script.dataset.goatcounter = 'https://legadobotanico.goatcounter.com/count';
-    script.async = true;
-    script.src = 'https://gc.zgo.at/count.js';
+    if (!document.getElementById('alebo-visitor-counter')) {
+        const counter = document.createElement('p');
+        counter.id = 'alebo-visitor-counter';
+        counter.style.cssText =
+    'margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);color:#a0a0a0;font-size:0.85rem;';
 
-    document.body.appendChild(script);
+        counter.innerHTML =
+            '<span aria-hidden="true">◉</span> Visitas al sitio: ' +
+            '<strong id="alebo-visitor-count">...</strong>';
+
+        footer.appendChild(counter);
+    }
+
+    fetch('https://legadobotanico.goatcounter.com/counter/TOTAL.json')
+        .then(response => {
+            if (!response.ok) throw new Error('No se pudo consultar el contador');
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById('alebo-visitor-count').textContent =
+                data.count;
+        })
+        .catch(error => {
+            console.error('Error en contador ALEBO:', error);
+        });
 })();
+
+  
+  
+  
+  
+  
