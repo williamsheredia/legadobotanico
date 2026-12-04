@@ -648,3 +648,21 @@ form.addEventListener('submit', async (e) => {
       }
     });
   }
+  
+  
+  
+  
+  
+  // ==========================================
+// GOATCOUNTER - ESTADÍSTICAS DE ALEBO
+// ==========================================
+(function () {
+    if (document.querySelector('script[data-goatcounter]')) return;
+
+    const script = document.createElement('script');
+    script.dataset.goatcounter = 'https://legadobotanico.goatcounter.com/count';
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+
+    document.body.appendChild(script);
+})();
