@@ -750,6 +750,26 @@ a {
 .newsletter-form button { background-color: #2b4c30; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; padding: 20px; font-size: 0.85rem; color: #a0a0a0; }
 
+
+
+
+
+/* Contador de visitas ALEBO */
+#alebo-visitor-counter {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #alebo-visitor-counter {
+        text-align: left;
+        padding-right: 90px !important;
+    }
+}
+
+
+
+
 /* ==========================================================================
    6. ESTILOS DE SUBPÁGINAS (QUIÉNES SOMOS, EQUIPO, POLÍTICAS, ALIANZAS, PRENSA)
    ========================================================================== */
