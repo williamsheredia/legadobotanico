@@ -649,38 +649,87 @@ form.addEventListener('submit', async (e) => {
   
   
 
+
+
+    
 // ==========================================
-// GOATCOUNTER - CONTADOR PÚBLICO ALEBO
+// GOATCOUNTER - ESTADÍSTICAS Y CONTADOR PÚBLICO ALEBO
 // ==========================================
 (function () {
+
+    // 1. REGISTRO DE VISITAS EN GOATCOUNTER
+    if (!document.querySelector('script[data-goatcounter]')) {
+        const script = document.createElement('script');
+        script.dataset.goatcounter =
+            'https://legadobotanico.goatcounter.com/count';
+        script.async = true;
+        script.src = 'https://gc.zgo.at/count.js';
+
+        document.body.appendChild(script);
+    }
+
+    // 2. CONTADOR VISIBLE EN EL FOOTER
     const footer = document.querySelector('.footer-bottom');
     if (!footer) return;
 
-    if (!document.getElementById('alebo-visitor-counter')) {
-        const counter = document.createElement('p');
-        counter.id = 'alebo-visitor-counter';
-        counter.style.cssText =
-    'margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);color:#a0a0a0;font-size:0.85rem;';
+    // Evitar duplicar el contador
+    if (document.getElementById('alebo-visitor-counter')) return;
 
-        counter.innerHTML =
-            '<span aria-hidden="true">◉</span> Visitas al sitio: ' +
-            '<strong id="alebo-visitor-count">...</strong>';
+    
+    const counter = document.createElement('div');
+    counter.id = 'alebo-visitor-counter';
 
-        footer.appendChild(counter);
-    }
+    counter.style.cssText = `
+        margin: 16px auto 0;
+        padding: 14px 12px 22px;
+        border-top: 1px solid #718A70;
+        background: transparent;
+        color: #D7E5D0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        text-align: left;
+        max-width: 340px;
+        box-sizing: border-box;
+    `;
 
+    counter.innerHTML = `
+        <span style="font-size:23px;color:#A9C99A;">♧</span>
+        <div>
+            <div style="font-size:13px;color:#D7E5D0;">
+                Comunidad que nos visita
+            </div>
+            <div style="font-size:11px;color:#AFC7A5;">
+                Creciendo juntos
+            </div>
+        </div>
+        <strong id="alebo-visitor-count"
+            style="font-size:21px;color:#C5DEA9;">
+            ...
+        </strong>
+    `;
+
+    footer.appendChild(counter);
+
+
+    // 3. CONSULTAR TOTAL HISTÓRICO DE VISITAS
     fetch('https://legadobotanico.goatcounter.com/counter/TOTAL.json')
         .then(response => {
-            if (!response.ok) throw new Error('No se pudo consultar el contador');
+            if (!response.ok) {
+                throw new Error('No se pudo consultar el contador');
+            }
             return response.json();
         })
         .then(data => {
-            document.getElementById('alebo-visitor-count').textContent =
-                data.count;
+            const number = document.getElementById('alebo-visitor-count');
+            if (number) number.textContent = data.count;
         })
         .catch(error => {
             console.error('Error en contador ALEBO:', error);
         });
+
 })();
 
   
