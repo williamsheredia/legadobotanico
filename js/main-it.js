@@ -342,7 +342,7 @@ form.addEventListener('submit', async (e) => {
     exitoContainer.style.display = 'block';
   })
   .catch((error) => {
-    console.error('Error al enviar formulario:', error);
+    console.error('Errore durante la trasmissione del modulo:', error);
   });
 });
  };
@@ -730,7 +730,7 @@ form.addEventListener('submit', async (e) => {
             if (number) number.textContent = data.count;
         })
         .catch(error => {
-            console.error('ALEBO visitor counter error:', error);
+            console.error('Errore del contatore visite ALEBO:', error);
         });
 
 })();
