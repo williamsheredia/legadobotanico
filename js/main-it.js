@@ -504,7 +504,7 @@ form.addEventListener('submit', async (e) => {
           botonEnviar.textContent = 'Invia la proposta di partnership →';
         }
 
-        console.error('Errore nell'invio della candidatura ai programmi:', error);
+        console.error('Errore nell invio della candidatura ai programmi:', error);
       }
     });
   }
