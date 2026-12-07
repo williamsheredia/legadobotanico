@@ -229,9 +229,32 @@ a {
 }
 
 .nav-donate {
-  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #fff;
   color: var(--deep);
-  border-color: #fff;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background-clip: padding-box;
+  line-height: 1.2;
+}
+
+/* Ajustes exclusivos para navegación de escritorio */
+@media (min-width: 1121px) {
+  .nav-links {
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+
+  .dropdown-trigger {
+    white-space: nowrap;
+  }
+
+  .language-selector {
+    flex-shrink: 0;
+  }
 }
 
 /* Submenú Desplegable */
