@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../assets/favicon_1.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scalable ecological transition programs in Peru — a joint initiative by FAS, HUB 2030, and Asociación Legado Botánico (ALEBO).">
+  <title>Ecological Transition Programs — Legado Botánico</title>
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <meta property="og:title" content="Ecological Transition Programs — Legado Botánico">
+  <meta property="og:description" content="Impact architecture and ecosystem restoration in Peru, connected to FAS’s continental vision.">
+  <meta property="og:image" content="../assets/logo-large-sf-2.png">
+
+  <style>
+    .program-content { max-width: 960px; margin: 0 auto; }
+
+    /* Estilos específicos para la sección de programas y pilares */
+    .pillar-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .pillar-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(13, 33, 26, 0.04);
+    }
+    .pillar-box h3 {
+      font: 700 1.2rem "Playfair Display", serif;
+      color: var(--forest-deep);
+      margin: 0 0 10px;
+    }
+    .pillar-box p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Tarjetas de las 3 líneas programáticas */
+    .program-axis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+    .axis-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(13, 33, 26, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .axis-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(13, 33, 26, 0.09);
+    }
+    .axis-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--leaf);
+      background: var(--paper);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      margin-bottom: 15px;
+    }
+    .axis-card h3 {
+      font: 700 1.35rem "Playfair Display", serif;
+      color: var(--forest-deep);
+      margin: 0 0 12px;
+    }
+    .axis-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin: 0 0 20px 0;
+    }
+    .axis-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+      font-size: 0.82rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+
+
+
+/* MENU MULTILENGUAJE */
+
+
+/* Selector de idiomas */
+.language-flag-svg {
+  display: none;
+  width: 18px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 1px;
+}
+
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  padding: 4px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  color: #fff;
+  line-height: 1;
+}
+
+.language-option.active {
+  background: #ffffff;
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.language-option.upcoming {
+  opacity: .58;
+  cursor: default;
+}
+
+
+/* Ajustes exclusivos para navegación de escritorio */
+@media (min-width: 1121px) {
+  .nav-links {
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+
+  .dropdown-trigger {
+    white-space: nowrap;
+  }
+
+  /* Selector flotante independiente del menú superior */
+  .language-selector {
+    position: fixed;
+    top: 88px;
+    right: 8px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 76px;
+    margin: 0;
+    padding: 8px 6px;
+    border: 1px solid #ffffff55;
+    border-radius: 14px;
+    background: rgba(13, 33, 26, 0.82);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px #0002;
+    font-size: 0.78rem;
+  }
+
+  .language-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 30px;
+    padding: 6px 7px;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "DM Sans", sans-serif;
+    white-space: nowrap;
+  }
+
+  .language-flag-emoji {
+    display: none;
+  }
+
+  .language-flag-svg {
+    display: inline-block;
+  }
+
+  .language-option.active {
+    background: #ffffff;
+    color: var(--deep);
+  }
+}
+
+
+/* FIN MENU MULTILENGUAJE */
+
+	  
+
+/* Identidad cromática de los tres ejes ALEBO */
+
+.eje-terrestre {
+  background-color: #EAD2CC;
+  color: #493A36;
+}
+
+.eje-hidrico {
+  background-color: #D1E5EB;
+  color: #29434B;
+}
+
+.eje-educativo {
+  background-color: #B7CEB8;
+  color: #304332;
+}
+
+
+
+    /* Elementos adicionales para Senderos de Vida */
+    .spatial-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 30px;
+      box-shadow: 0 8px 24px rgba(13, 33, 26, 0.04);
+    }
+    .spatial-info h3 {
+      font: 700 1.2rem "Playfair Display", serif;
+      color: var(--forest-deep);
+      margin: 0 0 12px;
+    }
+    .spatial-info ul {
+      color: var(--muted);
+      padding-left: 20px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+
+
+
+    .quote-box {
+      background: var(--paper);
+      border-left: 4px solid #493A36;
+      padding: 20px 24px;
+      border-radius: 0 16px 16px 0;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--forest-deep);
+      font-size: 1.05rem;
+    }
+
+
+
+
+    .challenge-banner {
+      background: #493A36;
+      color: var(--white);
+      border-radius: 20px;
+      padding: 35px;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .challenge-banner h2 {
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .challenge-banner h2 span {
+      color: #89F336;
+    }
+    .challenge-banner p {
+      color: #e5d7b9;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .sumarse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .sumarse-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 24px rgba(13, 33, 26, 0.04);
+    }
+    .sumarse-card h3 {
+      font: 700 1.15rem "Playfair Display", serif;
+      color: var(--forest-deep);
+      margin: 0 0 10px;
+    }
+    .sumarse-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Tabla de ámbitos territoriales (Ríos de Vida) */
+    .territory-table-wrap {
+      overflow-x: auto;
+      margin: 30px 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    .territory-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    .territory-table th {
+      background: #29434B;
+      color: var(--white);
+      padding: 15px 20px;
+      font-weight: 700;
+    }
+    .territory-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .territory-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Sección Co-Branding fuera del Hero */
+    .cobranding-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 30px 0;
+      text-align: center;
+    }
+    .cobranding-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 0 20px;
+    }
+    .cobranding-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--forest);
+      margin: 0;
+    }
+    .co-branding-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .brand-logo-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    .brand-logo-center {
+      z-index: 3;
+    }
+    .brand-logo-center img {
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(13, 33, 26, 0.15)) brightness(1.05);
+      width: clamp(50px, 30vw, 230px); 
+      height: auto;
+    }
+    .brand-logo-side {
+      z-index: 1;
+      opacity: 0.95;
+      transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+    }
+    .brand-logo-side img {
+      object-fit: contain;
+      filter: drop-shadow(0 3px 10px rgba(13, 33, 26, 0.12)) brightness(1.1);
+      width: clamp(25px, 15vw, 130px); 
+      height: auto;
+    }
+    .brand-logo-side:hover {
+      transform: scale(1.12);
+      opacity: 1;
+      filter: drop-shadow(0 5px 15px rgba(13, 33, 26, 0.2)) brightness(1.2);
+    }
+
+    /* MEDIA QUERY OPTIMIZADA PARA MÓVILES */
+    @media(max-width: 900px) {
+      .pillar-card-grid, 
+      .program-axis-grid,
+      .sumarse-grid { 
+        grid-template-columns: 1fr !important; 
+      }
+    }
+
+
+
+
+.axis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.axis-heading {
+  flex: 1;
+}
+
+.axis-image {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.axis-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.axis-description {
+  margin-top: 18px;
+}
+
+.axis-description p {
+  text-align: justify;
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .axis-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+
+
+
+
+
+.axis-image {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.axis-image-animated {
+  position: relative;
+}
+
+.axis-image-animated img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.axis-image-animated .axis-green {
+  opacity: 1;
+  animation: alebo-verde 8s infinite ease-in-out;
+}
+
+.axis-image-animated .axis-original {
+  opacity: 0;
+  animation: alebo-original 8s infinite ease-in-out;
+}
+
+@keyframes alebo-verde {
+  0%, 37.5% {
+    opacity: 1;
+  }
+  50%, 87.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes alebo-original {
+  0%, 37.5% {
+    opacity: 0;
+  }
+  50%, 87.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .axis-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axis-image-animated .axis-green,
+  .axis-image-animated .axis-original {
+    animation: none;
+  }
+
+  .axis-image-animated .axis-green {
+    opacity: 1;
+  }
+
+  .axis-image-animated .axis-original {
+    opacity: 0;
+  }
+}
+
+
+
+
+
+.program-intro {
+  margin-top: 70px;
+}
+
+.program-intro-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.program-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.program-pillar {
+  padding: 25px 20px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.program-pillar.terrestrial {
+  background: #EAD2CC;
+  color: #493A36;
+}
+
+.program-pillar.aquatic {
+  background: #D1E5EB;
+  color: #29434B;
+}
+
+.program-pillar.educational {
+  background: #B7CEB8;
+  color: #304332;
+}
+
+.pillar-number {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.program-pillar h3 {
+  font-size: 1.25rem;
+  margin-bottom: 5px;
+}
+
+.program-pillar p {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.pillar-subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.program-closing {
+  text-align: center;
+  margin-top: 25px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .program-pillars {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .program-pillar {
+    padding: 20px;
+  }
+}
+
+
+.banner-panoramico {
+  width: 100%;
+  margin-top: 50px;
+  border-radius: 12px; /* Opcional: para mantener la estética de tus tarjetas */
+  overflow: hidden;
+  aspect-ratio: 16 / 9; /* Formato panorámico para PC */
+}
+
+.banner-panoramico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Evita que la imagen se estire o deforme */
+  display: block; /* Elimina el espacio fantasma inferior de las imágenes */
+}
+
+.banner-panoramico.banner-escuelas {
+  max-width: 1140px; /* O el mismo max-width que tenga tu clase .container */
+  width: calc(100% - 40px); /* Crea los márgenes laterales en móvil y PC si no hay container */
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.banner-panoramico.banner-escuelas img {
+  border-radius: 12px !important;
+}
+
+
+/* Ajuste para pantallas de celular (menos de 768px) */
+@media (max-width: 768px) {
+  .banner-panoramico {
+    aspect-ratio: 3 / 4; /* Formato vertical para móvil */
+  }
+}
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+<!-- ENCABEZADO / NAVEGACIÓN -->
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="index.html#inicio">
+      <img src="../assets/logo-large-sf-2.png" alt="Legado Botánico Logo" class="brand-logo">
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open navigation menu">
+      <i></i><i></i><i></i>
+    </button>
+
+    <div class="nav-links" id="menu">
+      <a href="index.html#inicio">Home</a>
+
+      <div class="dropdown">
+        <div class="dropdown-trigger">About Us <span class="arrow">▾</span></div>
+        <div class="dropdown-menu">
+          <a href="../quienes-somos.html">Our Identity</a>
+          <a href="../equipo.html">Team</a>
+          <a href="../politicas.html">Policies</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="dropdown-trigger">Our Work <span class="arrow">▾</span></div>
+        <div class="dropdown-menu">
+          <a href="programas.html" style="color: #76d577; font-weight: 700;">Programs</a>          
+          <a href="index.html#proyectos">Projects</a>
+          <a href="../alianzas.html">Partnerships</a>
+        </div>
+      </div>
+
+      <a href="../prensa.html">News</a>
+      <a href="index.html#galeria">Gallery</a>
+      <a href="../especies.html">Species</a>
+      <a class="nav-action" href="index.html#voluntariado">Volunteering</a>
+      <a class="nav-action nav-donate" href="index.html#aporta">Donations</a>
+      <a href="index.html#contacto">Contact</a>
+
+
+
+
+<!-- SELECTOR MULTILENGUAJE -->
+		
+      <div class="language-selector" aria-label="Language selector">
+        <a class="language-option" lang="es" href="../programas.html" title="Spanish">
+          <span class="language-flag-emoji" aria-hidden="true">🇪🇸</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Spain"><rect width="18" height="12" fill="#AA151B"/><rect y="3" width="18" height="6" fill="#F1BF00"/></svg>
+          <span>ES</span>
+        </a>
+        <a class="language-option upcoming" lang="en" aria-disabled="true" title="English">
+          <span class="language-flag-emoji" aria-hidden="true">🇬🇧</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="United Kingdom"><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#FFF" stroke-width="3.2"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1.3"/><path d="M9 0V12M0 6H18" stroke="#FFF" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2"/></svg>
+          <span>EN</span>
+        </span>
+        <span class="language-option upcoming" lang="fr" aria-disabled="true" title="French">
+          <span class="language-flag-emoji" aria-hidden="true">🇫🇷</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="France"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#ED2939"/></svg>
+          <span>FR</span>
+        </span>
+        <span class="language-option upcoming" lang="it" aria-disabled="true" title="Italian">
+          <span class="language-flag-emoji" aria-hidden="true">🇮🇹</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Italy"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#CE2B37"/></svg>
+          <span>IT</span>
+        </span>
+      </div>
+
+
+<!-- FIN SELECTOR MULTILENGUAJE -->
+
+
+
+		
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="page-hero-picture">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../assets/alianzas-hero-mobile.png">
+      <img src="../assets/alianzas-hero.png" alt="Scalable Programs – Legado Botánico and FAS" class="hero-bg-img">
+    </picture>
+    <div class="hero-overlay"></div>
+    <div class="container text-center hero-picture-content">
+      <p class="eyebrow light">Impact Architecture and Ecosystem Restoration</p>
+      <h1 class="text-white">Scalable Programs for <span style="color: #89F336;">Ecological Transition in Peru</span></h1>
+      <p class="page-hero-text light">“We promote a model of restoration and sustainable development that connects the continental strategic vision of Fundación América Sostenible (FAS) with ALEBO’s capacity for action and botanical innovation in Peru.”</p>
+    </div>
+  </section>
+
+  <!-- CO-BRANDING -->
+  <div class="cobranding-section">
+    <div class="cobranding-wrapper">
+      <p class="cobranding-title">Continental Impact Partnership</p>
+      <div class="co-branding-container">
+        <div class="brand-logo-item brand-logo-side" title="Fundación América Sostenible (FAS)">
+          <img src="../assets/fas_v.png" alt="FAS">
+        </div>
+        <div class="brand-logo-item brand-logo-center" title="Asociación Legado Botánico (ALEBO)">
+          <img src="../assets/logo-alebo-letras_into.png" alt="ALEBO">
+        </div>
+        <div class="brand-logo-item brand-logo-side" title="HUB 2030">
+          <img src="../assets/hub_2030.png" alt="HUB 2030">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: LA ESTRATEGIA CONTINENTAL Y 3 EJES -->
+  <section class="section">
+    <div class="container program-content">
+      <div class="section-heading" style="text-align: left; margin-bottom: 40px;">
+        <span class="eyebrow">The Continental Strategy</span>
+        <h2>From regional vision to <span>territorial action</span></h2>
+        <p style="font-size: 1.05rem; line-height: 1.7; color: var(--muted); margin-top: 10px;">
+          All programs developed by Fundación América Sostenible (FAS), together with HUB 2030, follow an impact framework designed to transform systemic dynamics across Latin America. This methodology is built on five pillars of integrated management:
+        </p>
+      </div>
+
+      <div class="pillar-card-grid">
+        <div class="pillar-box">
+          <h3>1. Ambitious Macro Goals</h3>
+          <p>Quantitative continental targets set for 2040 and 2050, closely aligned with the global climate agenda.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>2. Unified Design and Narrative</h3>
+          <p>Robust conceptual frameworks that position local action to attract impact capital, cooperation, and ESG investment.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>3. Shared Tools and Channels</h3>
+          <p>Monitoring and governance platforms, together with traceability technologies shared across all regional nodes.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>4. Implementation through National Chapters</h3>
+          <p>Adapting the continental strategy to each country’s socio-ecological reality, with Peru as the pioneering chapter through its partnership with ALEBO.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <div class="pillar-box">
+          <h3>5. Multilevel Integration (Projects and Subprojects)</h3>
+          <p>A structure in which every micro-regional intervention (hillsides, schools, and river sections) generates auditable data that directly informs national and continental progress metrics and indicators.</p>
+        </div>
+      </div>
+
+
+
+
+
+
+
+      
+<!-- LAS 3 LÍNEAS PROGRAMÁTICAS -->
+<div class="program-intro">
+
+  <div class="section-heading" style="text-align: left; margin-bottom: 30px;">
+    <span class="eyebrow">Core Programs</span>
+    <h2>Pillars of <span>Ecological Transition</span></h2>
+
+    <p class="program-intro-text">
+      In Peru, the continental strategy comes to life by bringing restoration science together with Andean biocultural knowledge, guided by the principle of Kawsay: life in harmony and reciprocity with nature.
+    </p>
+  </div>
+
+  <div class="program-pillars">
+
+    <div class="program-pillar terrestrial">
+      <span class="pillar-number">01</span>
+      <h3>Kawsay Ñan</h3>
+      <p>Trails of Life</p>
+      <span class="pillar-subtitle">Terrestrial framework</span>
+    </div>
+
+    <div class="program-pillar aquatic">
+      <span class="pillar-number">02</span>
+      <h3>Kawsay Mayu</h3>
+      <p>Rivers of Life</p>
+      <span class="pillar-subtitle">Water framework</span>
+    </div>
+
+    <div class="program-pillar educational">
+      <span class="pillar-number">03</span>
+      <h3>Kawsay Yachay</h3>
+      <p>Schools of Life</p>
+      <span class="pillar-subtitle">Educational framework</span>
+    </div>
+
+  </div>
+
+  <p class="program-closing">
+    Three interconnected programs, one shared vision: to restore, connect, and pass life on.
+  </p>
+
+</div>
+
+
+
+
+
+        <div class="program-axis-grid">
+
+
+          <!-- Eje 1 -->
+
+
+         <div class="axis-card">
+
+  <div class="axis-header">
+    <div class="axis-heading">
+      <span class="axis-tag">Kawsay Ñan</span>
+      <h3>Trails of Life</h3>
+  </div>
+
+
+  <div class="axis-image axis-image-animated">
+  <img class="axis-green"
+       src="../assets/senderos-de-vida-verde.png"
+       alt="Trails of Life">
+
+  <img class="axis-original"
+       src="../assets/senderos-de-vida-original.png"
+       alt=""
+       aria-hidden="true">
+  </div>
+
+
+
+  </div>
+
+
+<p>(Terrestrial axis — The path to biological connectivity)</p>
+
+  <div class="axis-description">
+
+    <p><b>Focus:</b> Growing and planting native flora to create biodiversity corridors in urban, peri-urban, and rural areas.</p>
+
+    <p><b>Description:</b> Ecological restoration in intra-urban, peri-urban, inter-urban, and rural areas to reduce the urban heat-island effect and create biological corridors.</p>
+
+    <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 15px;">
+      <b>Active Site:</b> Cerro La Milla Forestry Project (over 3,500 m² restored and more than 200 trees from 26 species).
+    </p>
+
+  </div>
+
+  <div class="axis-footer">Supported by: FAS + ALEBO</div>
+
+  <div style="text-align: center; margin-top: 60px;">
+    <a href="../proyectos/cerro-la-milla.html"
+       class="button primary"
+       id="btn-abrir-aliado"
+       style="background: #EAD2CC; color: #493A36; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+      Cerro La Milla Project
+    </a>
+  </div>
+
+</div>
+
+
+
+          <!-- Eje 2 -->
+
+
+<div class="axis-card">
+
+    <div class="axis-header">
+    <div class="axis-heading">
+      <span class="axis-tag">Kawsay Mayu</span>
+      <h3>Rivers of Life</h3>
+    </div>
+
+
+
+
+
+    <div class="axis-image axis-image-animated">
+  <img class="axis-green"
+       src="../assets/rios-de-vida-verde.png"
+       alt="Rivers of Life">
+
+  <img class="axis-original"
+       src="../assets/rios-de-vida-original.png"
+       alt=""
+       aria-hidden="true">
+  </div>
+
+
+
+
+  </div>
+	<p>(Water axis — The flow of watershed regeneration)</p>
+  <div class="axis-description">
+		<p><b>Focus:</b> Bioremediation, plastic waste removal, and native planting along riverbanks, transforming degraded margins into living infrastructure.</p>
+
+
+		<p><b>Description:</b> Restoring canals, rivers, and urban waterways, turning degraded banks into living infrastructure.</p>
+
+
+           <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 15px;"><b>Active Site:</b> Río Surco Restoration Project for ecosystem and community revitalization.</p>
+           </div>
+           <div class="axis-footer">Supported by: FAS + ALEBO</div>
+
+
+		<!-- Botón inferior para proyecto -->
+      		<div style="text-align: center; margin-top: 60px;">
+        	<a href="../proyectos/rio-surco.html" class="button primary" id="btn-abrir-aliado" style="background: #D1E5EB; color: #29434B; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Río Surco Project</a>
+
+
+	</div>
+     </div>
+
+
+          
+
+          <!-- Eje 3 EDUCATIVO-->
+
+
+         <div class="axis-card">
+
+  	<div class="axis-header">
+    <div class="axis-heading">
+      <span class="axis-tag">Kawsay Yachay</span>
+      <h3>Schools of Life</h3>
+    	</div>
+
+
+
+    	<div class="axis-image axis-image-animated">
+  <img class="axis-green"
+       src="../assets/escuelas-de-vida-verde.png"
+       alt="Schools of Life">
+
+  <img class="axis-original"
+       src="../assets/escuelas-de-vida-original.png"
+       alt=""
+       aria-hidden="true">
+	</div>
+
+
+
+  </div>
+	<p>(Educational and circular axis — Living knowledge in community)</p>
+  	<div class="axis-description">
+
+   <p><b>Focus:</b> School nurseries, educational gardens, pollinator gardens, composting, and solar-powered irrigation as living sustainability laboratories.</p>
+              
+		<p><b>Description:</b> A network of educational institutions transformed into living laboratories for sustainability and ecological regeneration.</p>
+	
+		<p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 15px;"><b>Active Sites:</b> Luis Enrique X Early Childhood Education School</p>
+            </div>
+    	<div class="axis-footer">Supported by: FAS + ALEBO + RCE Cuenca del Plata</div>
+
+
+
+<!-- Botón inferior para proyecto -->
+	<div style="display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 40px;">     
+
+  	<a href="../proyectos/biohuerto-luis-enrique-x.html" class="button primary" style="background: #B7CEB8; color: #304332; text-decoration: none; display: inline-flex; align-items: center; text-align: center; justify-content: center; margin: 0;">School Garden Project</a>
+
+  	<a href="../proyectos/jardin-botanico.html" class="button primary" style="background: #B7CEB8; color: #304332; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; margin: 0;">Botanical Garden Project</a>
+
+	</div>
+
+
+
+        </div>
+      </div>
+
+    </div>
+ </section>
+
+
+
+
+<!-- SECCIÓN 2: SENDEROS DE VIDA (Detalle ampliado) -->
+  <section class="section alt" style="background: #EAD2CC;">
+    <div class="container program-content">
+
+
+
+      <span class="eyebrow eje-terrestre">Terrestrial Focus</span>
+      <h2 class="eje-terrestre">Restoring the City’s Biological Connectivity</h2>
+      <p style="font-size: 1.08rem; line-height: 1.75; color: var(--muted); margin-top: 15px;">
+        <b class="eje-terrestre">Trails of Life – Lima</b> is part of the continental network promoted by Fundación América Sostenible (FAS). This initiative directly addresses the fragmentation of urban natural landscapes and the ongoing loss of biodiversity by creating ecological corridors that connect parks, gardens, roads, and natural spaces throughout urban areas and their surroundings.
+      </p>
+      <p style="font-size: 1.08rem; line-height: 1.75; color: var(--muted);">
+        Through this strategic partnership, we transform complex urban spaces into dynamic refuges for native and adapted flora, promoting ecological restoration and supporting local nursery networks to increase Lima’s natural capital.
+      </p>
+
+      <div class="spatial-card">
+        <div class="spatial-info">
+          <h3>Territorial Parameters</h3>
+          <ul>
+            <li><b>Geographic scope:</b> Metropolitan Lima and surrounding areas, including northern Lima districts such as San Martín de Porres.</li>
+            <li><b>Connectivity approach:</b> Creating biological bridges between arid slopes, local protected natural areas, and urban parks.</li>
+            <li><b>Green coverage target:</b> One native plant for every city resident.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <p>“One resident, one plant: 10 million plants to bring life and biological connectivity back to Lima.”</p>
+      </div>
+
+
+
+      <div style="margin-top: 50px;">
+        <span class="eyebrow eje-terrestre">Our Vision</span>
+        <h2 class="eje-terrestre">Our Impact Pillars in Lima</h2>
+
+        <div class="pillar-card-grid">
+          <div class="pillar-box">
+            <h3>1. Natural Capital and Local Production</h3>
+            <p>We harness the capacity of community and botanical nurseries to ensure the responsible propagation of well-adapted species.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>2. Urban Ecological Connectivity</h3>
+            <p>We restore the urban green network by connecting peri-urban and intra-urban spaces, creating essential “bridges of life” for pollinators and birds.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>3. Climate Resilience</h3>
+            <p>We mitigate the urban heat-island effect, improve rainwater capture, and contribute to carbon sequestration.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>4. Community Empowerment</h3>
+            <p>We engage residents, schools, and civil society organizations through the <em>Trail Guardians</em> program, with workshops and planting activities.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="challenge-banner">
+        <h2>The Challenge: <span>10 Million Plants</span></h2>
+        <p>We have set the ambitious goal of scaling up production and community planting to reach one plant for every resident of Lima.</p>
+      </div>
+
+
+
+
+
+
+      <div style="margin-top: 50px;">
+        <span class="eyebrow eje-terrestre">Get Involved</span>
+        <h2 class="eje-terrestre">How Can You Join the Network?</h2>
+
+        <div class="sumarse-grid">
+          <div class="sumarse-card">
+            <h3>Community and Residents</h3>
+            <p>Adopt a native plant, take part in community planting days, or train as a Trail Guardian.</p>
+          </div>
+          <div class="sumarse-card">
+            <h3>Nurseries and Institutions</h3>
+            <p>Join the technical network for growing key species and ongoing biological monitoring.</p>
+          </div>
+          <div class="sumarse-card">
+            <h3>Companies and Sponsors</h3>
+            <p>Fund hectares of green corridors and actively promote corporate volunteering within your organization.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+	<div class="banner-panoramico">
+        <img src="../assets/programa-senderos-de-vida.jpg" alt="Trails of Life – Lima Ecological Corridors">
+      	</div>
+
+
+    </div>
+
+  </section>
+
+
+
+
+
+
+  <!-- SECCIÓN 3: RÍOS DE VIDA (Detalle ampliado) -->
+  <section class="section" style="background: #D1E5EB;">
+    <div class="container program-content">
+      <span class="eyebrow eje-hidrico">Water Focus</span>
+      <h2 class="eje-hidrico">Rivers of Life Program: Conservation, Regeneration, and Community Governance</h2>
+      
+      <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
+        <p style="margin: 0 0 8px 0;"><b>Designed by:</b> Fundación América Sostenible (FAS) and HUB 2030</p>
+        <p style="margin: 0 0 8px 0;"><b>Local Implementing and Coordinating Organization in Peru:</b> Asociación Legado Botánico (ALEBO)</p>
+        <p style="margin: 0 0 8px 0;"><b>Intervention Scope:</b> Intra-urban, peri-urban, inter-urban, and rural watersheds and water corridors</p>
+        <p style="margin: 0;"><b>Programmatic Integration:</b> Framework Programs: Trails of Life | Schools of Life</p>
+      </div>
+
+      <div style="margin-top: 35px;">
+        <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 12px;">1. Program Overview</h3>
+        <p style="font-size: 1rem; color: var(--muted); line-height: 1.7;">
+          Rivers of Life is the water-focused pillar of the green infrastructure and climate resilience strategy promoted by FAS and ALEBO. The program transforms degraded canals, rivers, and riverbank buffer zones into living, safe, community-centered biological corridors.
+        </p>
+      </div>
+
+      <div style="margin-top: 35px;">
+        <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 20px;">2. Strategic Intervention Pillars</h3>
+        
+        <div class="pillar-card-grid">
+          <div class="pillar-box">
+            <h3>Pillar 1: Cleanup, Bioremediation, and Waste Management</h3>
+            <p style="margin-bottom: 10px;"><b>• Pollution Removal and Physical Restoration:</b> Ongoing removal of plastics and other waste.</p>
+            <p style="margin-bottom: 10px;"><b>• Natural Phytoremediation:</b> Vegetated filters using native aquatic plants.</p>
+            <p><b>• Collection and Circularity Centers:</b> Coordination with recyclers and waste recovery.</p>
+          </div>
+
+          <div class="pillar-box">
+            <h3>Pillar 2: Riverbank Planting with Native Flora</h3>
+            <p style="margin-bottom: 10px;"><b>• Slope Stabilization:</b> Erosion control through botanical terracing.</p>
+            <p style="margin-bottom: 10px;"><b>• Riverine Biological Corridors:</b> Planting native trees and shrubs.</p>
+            <p><b>• Circular Supply:</b> Supplied directly by Schools of Life and local nurseries.</p>
+          </div>
+
+          <div class="pillar-box">
+            <h3>Pillar 3: Sustainable Urban Furniture</h3>
+            <p style="margin-bottom: 10px;"><b>• Eco-friendly Infrastructure:</b> Benches and pathways made with recycled plastic and sustainably sourced wood.</p>
+            <p><b>• Community Gathering Areas:</b> Transforming neglected riverbanks into safe linear parks.</p>
+          </div>
+
+          <div class="pillar-box">
+            <h3>Pillar 4: Citizen Science and Governance</h3>
+            <p style="margin-bottom: 10px;"><b>• Environmental Awareness Signage:</b> Information panels highlighting restored biodiversity.</p>
+            <p style="margin-bottom: 10px;"><b>• Community Monitoring:</b> Water quality sampling.</p>
+            <p><b>• Watershed Committees:</b> Local governance forums involving residents and municipalities.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 45px;">
+        <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 15px;">3. Territorial Scopes and Scales</h3>
+        <div class="territory-table-wrap">
+          <table class="territory-table">
+            <thead>
+              <tr>
+                <th>Scope</th>
+                <th>Territorial Approach</th>
+                <th>Main Objective</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Intra-urban</b></td>
+                <td>Urban canals, historic irrigation channels, and river sections within the city.</td>
+                <td>Reducing pollution and odors, and creating urban linear parks.</td>
+              </tr>
+              <tr>
+                <td><b>Peri-urban</b></td>
+                <td>The transition zone between the city and arid hillsides.</td>
+                <td>Runoff control, soil retention, and erosion mitigation.</td>
+              </tr>
+              <tr>
+                <td><b>Inter-urban and Rural</b></td>
+                <td>Connecting sections between districts, agricultural valleys, and middle and upper watersheds.</td>
+                <td>Biodiversity conservation, protection of water sources, and agroecology.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top: 45px;">
+        <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 12px;">4. Active Pilot Site: Río Surco (Lima, Peru)</h3>
+        <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">
+          The program begins with its first demonstration site along the Surco River/Canal in Lima, led in the field by Emiliano Cacciavillani and the ALEBO team.
+        </p>
+        <ul style="color: var(--muted); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
+          <li style="margin-bottom: 8px;"><b>Milestone 01:</b> Intensive removal of plastics and sediment from priority sections.</li>
+          <li style="margin-bottom: 8px;"><b>Milestone 02:</b> Planting native Peruvian species along the riverbank buffer zone.</li>
+          <li><b>Milestone 03:</b> Installation of the first environmental signage circuit and community engagement activities.</li>
+        </ul>
+      </div>
+
+
+
+
+
+	<!-- 5. ARTICULACIÓN SISTÉMICA -->
+        <div style="margin-top: 45px;">
+          <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 12px;">5. Systemic Integration with Other Programs</h3>
+          <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">
+            Rivers of Life is directly integrated into the broader impact framework:
+          </p>
+          <ul style="color: var(--muted); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
+            <li style="margin-bottom: 8px;"><b>With Trails of Life:</b> Every plant established along riverbanks and every linear meter of restored watershed contributes to FAS’s continental target metrics.</li>
+            <li><b>With Schools of Life:</b> Schools near the watershed actively participate in monitoring activities and provide school-produced compost for riverbank planting.</li>
+          </ul>
+        </div>
+
+        <!-- 6. MODELO DE ALIANZAS (3 columnas en PC, apiladas verticalmente en móvil) -->
+        <div style="margin-top: 45px;">
+          <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #29434B; margin-bottom: 12px;">6. Partnership Model and Calls to Action</h3>
+          
+          <div class="pillar-card-grid" style="grid-template-columns: repeat(3, 1fr);" id="mobile-stack-3">
+            <div class="pillar-box" style="background: var(--paper);">
+              <h3>For Businesses</h3>
+              <p>Fund the restoration of a section of the Surco River or peri-urban watersheds. Receive audited reports on plastic waste removed, meters of riverbank restored, and water-footprint and CO₂ indicators.</p>
+            </div>
+            <div class="pillar-box" style="background: var(--paper);">
+              <h3>For Municipalities</h3>
+              <p>Bring your district into the Rivers of Life program to transform degraded riverbank buffer zones into green, bioremediated public spaces.</p>
+            </div>
+            <div class="pillar-box" style="background: var(--paper);">
+              <h3>For the Community and Volunteers</h3>
+              <p>Take part in cleanup days, riverbank planting, and citizen science workshops.</p>
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+	<div class="banner-panoramico">
+        <img src="../assets/programa-rios-de-vida.jpg" alt="Conservation, Regeneration, and Community Governance">
+      	</div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- DETALLE AMPLIADO DE ESCUELAS DE VIDA (Fondo extendido de lado a lado real) -->
+      <div style="
+        background: #B7CEB8; 
+        border-top: 1px solid #d4ebd8; 
+        border-bottom: 1px solid #d4ebd8; 
+        margin-top: 0px; 
+        padding: 60px 0; 
+        width: 100vw; 
+        position: relative; 
+        left: 50%; 
+        right: 50%; 
+        margin-left: -50vw; 
+        margin-right: -50vw;
+      ">
+        <div class="container program-content">
+          <span class="eyebrow" style="color: #304332;">Education and Regeneration</span> 
+          
+	<h1 style="color: #304332">Schools of Life: <span>Network of Nurseries, School Gardens, Pollinator Gardens, and School Circular Economy Centers</span></h1>
+          
+          <div style="background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-top: 20px; font-size: 0.93rem; color: var(--muted); line-height: 1.6;">
+            <p style="margin: 0;"><b>Designed by:</b> Fundación América Sostenible and RCE Cuenca del Plata, together with ALEBO, for implementation in Lima, Peru.</p>
+          </div>
+
+          <!-- 1. INTRODUCCIÓN / SOBRE EL PROGRAMA -->
+          <div style="margin-top: 35px;">
+            <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #304332; margin-bottom: 12px;">About the Program</h3>
+            <p style="font-size: 1rem; color: var(--muted); line-height: 1.7;">
+              <b class="eje-educativo">“Schools of Life”</b> is not a standalone environmental workshop: it is an integrated school management system that turns courtyards, rooftops, and open spaces into hubs for plant production, biodiversity conservation, and resource recovery. Each school operates through four biological thematic pillars, enhanced by clean-energy technology and autonomous irrigation.
+            </p>
+          </div>
+
+          <!-- 2. LOS 4 PILARES TEMÁTICOS -->
+          <div style="margin-top: 30px;">
+            <div class="pillar-card-grid">
+              <div class="pillar-box" style="background: var(--white);">
+                <h3>🌿 Pillar 1 — Educational and Forestry Nursery</h3>
+                <p>Growing native trees and shrubs to green school grounds and urban corridors. The plants produced directly support the program <b>“Trails of Life – Lima”</b> promoted by ALEBO and Fundación América Sostenible, together with various local and international partners.</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white);">
+                <h3>🥗 Pillar 2 — Agroecological School Garden and Vertical Growing Modules</h3>
+                <p>Growing vegetables and medicinal plants using a range of low-cost techniques and recycled containers, promoting food sovereignty and healthy nutrition.</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white);">
+                <h3>🦋 Pillar 3 — Pollinator Habitats and Biodiversity Patches</h3>
+                <p>Permanent natural areas with native host and nectar plants, complemented by “hotels” for harmless solitary insects, creating open-air classrooms for studying biological cycles.</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white);">
+                <h3>♻ Pillar 4 — Circular Economy and Resource Recovery Center</h3>
+                <p>Sorting organic waste at source (composting and vermiculture to produce soil amendments) and inorganic waste (reusing PET plastics, containers, and pallets for garden infrastructure).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. LA MATRIZ DE GESTIÓN INTEGRADA 360° (4 columnas en PC, apiladas verticalmente en móvil) -->
+          <div style="margin-top: 45px;">
+            <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #304332; margin-bottom: 12px;">The 360° Integrated Management Framework</h3>
+            <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px;">
+              The program organizes school sustainability through a transparent framework connecting biological and technological pillars with institutional management dimensions:
+            </p>
+            <div class="pillar-card-grid" style="grid-template-columns: repeat(4, 1fr);" id="mobile-stack-4">
+              <div class="pillar-box" style="background: var(--white); text-align: center; padding: 20px;">
+                <h4 style="color: var(--forest); font-size: 0.95rem; margin-bottom: 8px;">Governance</h4>
+                <p style="font-size: 0.85rem;">Policies and Institutional Agreements</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white); text-align: center; padding: 20px;">
+                <h4 style="color: var(--forest); font-size: 0.95rem; margin-bottom: 8px;">Teaching and Learning</h4>
+                <p style="font-size: 0.85rem;">Basic Education / Education for Sustainable Development (ESD) & Green STEM</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white); text-align: center; padding: 20px;">
+                <h4 style="color: var(--forest); font-size: 0.95rem; margin-bottom: 8px;">Management and Technology</h4>
+                <p style="font-size: 0.85rem;">Practical Activities and Autonomous Irrigation</p>
+              </div>
+              <div class="pillar-box" style="background: var(--white); text-align: center; padding: 20px;">
+                <h4 style="color: var(--forest); font-size: 0.95rem; margin-bottom: 8px;">Auditable Data</h4>
+                <p style="font-size: 0.85rem;">Monitoring and ESG Reporting</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. ENFOQUE EDUCATIVO: EDS & RESPALDO RCE -->
+          <div style="margin-top: 45px;">
+            <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #304332; margin-bottom: 12px;">Educational Approach: ESD and RCE Support (UN / UNESCO)</h3>
+            <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">
+              The program applies the approach and methodology of Education for Sustainable Development (ESD), supporting meaningful institutional transformation:
+            </p>
+            <ul style="color: var(--muted); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
+              <li style="margin-bottom: 8px;"><b>Education 'FOR' Sustainability:</b> We move beyond theoretical lessons to provide hands-on environmental action experiences in which students solve real problems in their school community.</li>
+              <li style="margin-bottom: 8px;"><b>Strengths-Based Model:</b> No new subject is added; each discipline in the national curriculum (Science, Mathematics, Civics, Language, and Technology) contributes its own content to the school garden and solar-powered nursery project.</li>
+              <li><b>International RCE Support:</b> RCE Cuenca del Plata, recognized by the United Nations University, connects Lima to the global network of environmental education experts.</li>
+            </ul>
+          </div>
+
+          <!-- 5. NODOS PILOTO EN SAN MARTÍN DE PORRES (2 columnas en PC, apiladas verticalmente en móvil) -->
+          <div style="margin-top: 45px;">
+            <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #304332; margin-bottom: 12px;">Pilot Sites in San Martín de Porres (Field Evidence)</h3>
+            <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px;">
+              ALEBO is already implementing the model in public educational institutions in Lima, demonstrating the program’s technical and social feasibility:
+            </p>
+            <div class="pillar-card-grid" style="grid-template-columns: repeat(2, 1fr);" id="mobile-stack-2">
+              <div class="pillar-box" style="background: var(--white);">
+                <h3>🏫 Luis Enrique X Early Childhood Education School (SMP)</h3>
+                <p>A school garden and introductory composting activities for early childhood education, bringing young children closer to food growing and biodiversity.</p>
+              </div>
+              
+
+
+            </div>
+          </div>
+
+          <!-- 6. CONEXIÓN TERRITORIAL -->
+          <div style="margin-top: 45px;">
+            <h3 style="font: 700 1.25rem 'Playfair Display', serif; color: #304332; margin-bottom: 12px;">Territorial Connection: From School to Continent</h3>
+            <p style="font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">
+              Each school nursery and garden acts as a biological engine connected to two major conservation initiatives:
+            </p>
+            <ul style="color: var(--muted); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
+              <li style="margin-bottom: 8px;"><b>Local Scale — “Trails of Lima”:</b> Native trees grown by students are transplanted around the school, in local parks, and in degraded areas.</li>
+              <li><b>Continental Scale — “Trails of Life” (FAS):</b> Every plant established, kilogram of compost produced, piece of plastic recycled, and kWh of solar energy generated is georeferenced on FAS’s continental platform, contributing to the broader goal of one tree per resident across the Americas.</li>
+            </ul>
+          </div>
+
+         
+		<div class="banner-panoramico banner-escuelas">
+  		  <img src="../assets/programa-escuelas-de-vida.jpg" alt="Network of Nurseries, School Gardens, Pollinator Gardens, and School Circular Economy Centers">
+		</div>
+
+        </div>
+
+      </div>
+
+  </section>
+
+
+<!-- SECCIÓN FINAL: FORMULARIO UNIFICADO DE ALIANZAS E INVERSIÓN (CTA) -->
+  <section class="section cream" id="contacto-programas">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-heading" style="text-align: center; margin-bottom: 40px;">
+        <span class="eyebrow">Join the Impact Network</span>
+        <h2>Let’s Co-design the <span>Transformation of the Territory</span></h2>
+        <p style="font-size: 1.05rem; color: var(--muted); margin-top: 10px;">
+          Are you a business (ESG), municipality, donor, or school? Complete the form and we’ll get in touch with you.
+        </p>
+      </div>
+
+      <div class="modal-content" style="box-shadow: 0 15px 40px rgba(13, 33, 26, 0.06); border-radius: 24px; padding: 40px; background: var(--white); border: 1px solid var(--line);">
+        <form name="alianzas_programas" method="POST" data-netlify="true" class="legado-form">
+          <input type="hidden" name="form-name" value="alianzas_programas" />
+          <div class="form-grid">
+            
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prog-nombre">Full Name *</label>
+                <input type="text" id="prog-nombre" name="nombre" required placeholder="Your full name">
+              </div>
+              <div class="form-group">
+                <label for="prog-org">Organization / Company / School *</label>
+                <input type="text" id="prog-org" name="organizacion" required placeholder="Your organization’s name">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prog-contacto">Email or WhatsApp *</label>
+                <input type="text" id="prog-contacto" name="contacto" required placeholder="youremail@example.com or phone number">
+              </div>
+              <div class="form-group">
+                <label for="prog-interes">Program of Interest *</label>
+                <select id="prog-interes" name="programa_interes" required>
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Senderos de Vida">Trails of Life</option>
+                  <option value="Rios de Vida">Rivers of Life</option>
+                  <option value="Escuelas de Vida">Schools of Life</option>
+                  <option value="Todos">All programs</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prog-tipo">Partnership Type *</label>
+              <select id="prog-tipo" name="tipo_alianza" required>
+                <option value="" disabled selected>Select the type of collaboration</option>
+                <option value="Financiamiento ESG">ESG Funding / Impact Investment</option>
+                <option value="Voluntariado Corporativo">Corporate Volunteering</option>
+                <option value="Postular Territorio o Escuela">Nominate a Location or School</option>
+                <option value="Prensa">Media and Communications</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prog-mensaje">Message / Additional Comments</label>
+              <textarea id="prog-mensaje" name="mensaje" rows="4" placeholder="Briefly tell us about your proposal or inquiry..."></textarea>
+            </div>
+
+            <button type="submit" class="button primary btn-submit-form" style="width: 100%; text-align: center; justify-content: center; background: var(--forest);">Submit Partnership Proposal →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/51987565786?text=Hello%2C%20I%20would%20like%20to%20learn%20how%20to%20get%20involved%20with%20Legado%20Bot%C3%A1nico." target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" title="Contact us on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 3.2C8.93 3.2 3.2 8.93 3.2 16c0 2.26.59 4.38 1.71 6.25L3.2 28.8l6.72-1.67A12.72 12.72 0 0 0 16 28.8c7.07 0 12.8-5.73 12.8-12.8S23.07 3.2 16 3.2Zm0 23.3c-2.04 0-4.04-.55-5.78-1.59l-.41-.24-3.99.99 1.06-3.88-.27-.43A10.6 10.6 0 1 1 16 26.5Zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.57-1.88-1.75-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/>
+  </svg>
+</a>
+
+<!-- MODALES FLOTANTES GLOBALES -->
+<div class="modal-overlay" id="modal-voluntario" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="modal-voluntario-titulo">
+    <button type="button" class="modal-close" id="btn-cerrar-voluntario" aria-label="Close window">&times;</button>
+    <div class="form-header">
+      <h3 id="modal-voluntario-titulo">Join as a Volunteer 🌱</h3>
+      <p>Complete this questionnaire so we can learn about your availability and match you with suitable activities.</p>
+    </div>
+    <form name="voluntarios" method="POST" data-netlify="true" class="legado-form">
+      <input type="hidden" name="form-name" value="voluntarios" />
+      <div class="form-grid">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-nombre">Full Name *</label>
+            <input type="text" id="vol-nombre" name="nombre" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="vol-distrito">District of Residence *</label>
+            <input type="text" id="vol-distrito" name="distrito" required placeholder="E.g., San Martín de Porres, Los Olivos...">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-email">Email Address *</label>
+            <input type="email" id="vol-email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="vol-telefono">Phone / WhatsApp *</label>
+            <input type="tel" id="vol-telefono" name="telefono" required placeholder="+51 999 999 999">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-edad">Age *</label>
+            <input type="number" id="vol-edad" name="edad" required placeholder="E.g., 25" min="12" max="99">
+          </div>
+          <div class="form-group">
+            <label for="vol-profesion">Profession or Occupation</label>
+            <input type="text" id="vol-profesion" name="profesion" placeholder="E.g., Student, Engineer...">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-movilidad">Do you have your own transportation? *</label>
+            <select id="vol-movilidad" name="movilidad_propia" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="No">No</option>
+              <option value="Sí (Auto)">Yes (Car)</option>
+              <option value="Sí (Moto/Bicicleta)">Yes (Motorcycle / Bicycle)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vol-disponibilidad">Available Days and Times *</label>
+            <input type="text" id="vol-disponibilidad" name="disponibilidad" required placeholder="E.g., Saturday mornings">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vol-capacidad-fisica">What type of fieldwork would you feel most comfortable helping with? *</label>
+          <select id="vol-capacidad-fisica" name="tipo_labor_preferida" required>
+            <option value="" disabled selected>Select the level of physical effort</option>
+            <option value="Poca fuerza: Limpieza, recolección de sustrato y epífitas">Light tasks (cleaning, collecting materials)</option>
+            <option value="Mediana fuerza: Cargar pedregal y nivelar andenes">Moderate tasks (leveling terraces)</option>
+            <option value="Gran fuerza: Picar rocas, pircados, mover rocas grandes y sacos">Heavy tasks (breaking rocks, carrying sacks)</option>
+            <option value="Redes sociales y difusión comunitaria">Social media outreach</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vol-mensaje">Additional Comments / Special Skills</label>
+          <textarea id="vol-mensaje" name="comentario" rows="3" placeholder="Tell us any additional details..."></textarea>
+        </div>
+        <button type="submit" class="button primary btn-submit-form" style="background: var(--ochre);">Submit Volunteer Registration</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-aporte" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="modal-aporte-titulo">
+    <button type="button" class="modal-close" id="btn-cerrar-aporte" aria-label="Close window">&times;</button>
+    <div class="form-header">
+      <h3 id="modal-aporte-titulo">Contribution Form 💚</h3>
+      <p>Tell us how you would like to contribute, and we will get in touch with you.</p>
+    </div>
+    <form name="donaciones" method="POST" data-netlify="true" class="legado-form">
+      <input type="hidden" name="form-name" value="donaciones" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="don-nombre">Name or Organization *</label>
+          <input type="text" id="don-nombre" name="nombre" required placeholder="Your name or your organization’s name">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="don-email">Email Address *</label>
+            <input type="email" id="don-email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="don-telefono">Phone / WhatsApp *</label>
+            <input type="tel" id="don-telefono" name="telefono" required placeholder="+51 999 999 999">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label-title">What type of contribution would you like to make?</label>
+          <div class="checkbox-options">
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Aporte economico"><span>💚 <b>Financial contribution</b></span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Plantas y semillas"><span>🌱 <b>Plants and seeds</b></span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Compost y materia organica"><span>♻️ <b>Compost and organic matter</b></span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Materiales y herramientas"><span>🛠️ <b>Tools</b></span></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="don-detalle">Contribution Details / Message</label>
+          <textarea id="don-detalle" name="detalle" rows="3" placeholder="Details about your contribution..."></textarea>
+        </div>
+        <button type="submit" class="button primary btn-submit-form">Submit Contribution Proposal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col brand-col">
+      <img src="../assets/logo-large-sf-2-footer.png" alt="Legado Botánico Logo" class="brand-logo-footer">
+      <p class="footer-text">Ecological Restoration · Community · Future</p>
+      <p class="location">San Martín de Porres · Lima, Peru</p>
+      <div class="footer-buttons">
+        <button type="button" class="btn-primary" id="btn-abrir-aporte-footer">I WANT TO CONTRIBUTE</button>
+        <button type="button" class="btn-secondary" id="btn-abrir-voluntario-footer">I Want to Volunteer</button>
+      </div>
+    </div>
+    <div class="footer-col nav-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html#proyectos">Projects</a></li>
+        <li><a href="quienes-somos.html">About Us</a></li>
+        <li><a href="alianzas.html">Partnerships</a></li>
+        <li><a href="prensa.html">News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col newsletter-col">
+      <h4>Newsletter</h4>
+      <p>Receive updates about our restoration activities.</p>
+      <form name="boletin" method="POST" data-netlify="true" class="newsletter-form">
+        <input type="hidden" name="form-name" value="boletin" />
+        <input type="email" name="email" placeholder="Tu correo electrónico" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Legado Botánico Association.</p>
+    <p>© <span id="year"></span> ALEBO. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
