@@ -18,7 +18,7 @@
       quechua: "Kawsay Ñan",
       program: "Sentiers de vie",
       axisLabel: "Axe terrestre",
-      name: "Cerro La Milla Forestry Project",
+      name: "Projet forestier Cerro La Milla",
       category: "Restauration écologique",
       description: "Restauration progressive de l’écosystème urbain grâce à la restauration forestière et à la participation communautaire.",
       lat: -12.017780116256922,
@@ -33,9 +33,9 @@
       quechua: "Kawsay Mayu",
       program: "Rivières de vie",
       axisLabel: "Axe hydrique",
-      name: "Río Surco Project",
+      name: "Projet Río Surco",
       category: "Restauration hydrique et communautaire",
-      description: "Pilot site of the Rivières de vie programme. The marker indicates the reference location of a 405-metre intervention stretch.",
+      description: "Site pilote du programme Rivières de vie. Le marqueur indique l’emplacement de référence d’un tronçon d’intervention de 405 mètres.",
 
       lat: -12.139021754667617,
       lng: -77.00770241815576,
@@ -118,7 +118,7 @@
     }).addTo(map);
     const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+      attribution: 'Cartes &copy; Esri, Maxar, Earthstar Geographics et la communauté des utilisateurs SIG'
     });
 
 
@@ -171,12 +171,12 @@
     cerroTerritoryLayer.addLayer(interventionTag);
 
     const cerroPanel = L.DomUtil.create("div", "alebo-cerro-panel");
-    cerroPanel.setAttribute("aria-label", "Información del Cerro La Milla Forestry Project");
+    cerroPanel.setAttribute("aria-label", "Información del Projet forestier Cerro La Milla");
     cerroPanel.innerHTML = `
       <button type="button" class="alebo-cerro-panel-close" aria-label="Fermer la présentation">&times;</button>
       <span class="alebo-cerro-kicker">Kawsay Ñan · Sentiers de vie</span>
       <span class="alebo-cerro-axis">Axe terrestre</span>
-      <h3>Cerro La Milla Forestry Project</h3>
+      <h3>Projet forestier Cerro La Milla</h3>
       <p>Restauration progressive de l’écosystème urbain grâce à la restauration forestière et à la participation communautaire.</p>
       <div class="alebo-cerro-actions">
         <a href="https://www.google.com/maps/search/?api=1&query=Proyecto%20Forestal%20Cerro%20La%20Milla&query_place_id=ChIJ5z0fPQDPBZERYccC9_AwvXE" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
