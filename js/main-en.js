@@ -699,10 +699,10 @@ form.addEventListener('submit', async (e) => {
         <span style="font-size:23px;color:#A9C99A;">♧</span>
         <div>
             <div style="font-size:13px;color:#D7E5D0;">
-                Comunidad que nos visita
+                Community that visits us
             </div>
             <div style="font-size:11px;color:#AFC7A5;">
-                Creciendo juntos
+                Growing together
             </div>
         </div>
         <strong id="alebo-visitor-count"
@@ -727,13 +727,9 @@ form.addEventListener('submit', async (e) => {
             if (number) number.textContent = data.count;
         })
         .catch(error => {
-            console.error('Error en contador ALEBO:', error);
+            console.error('ALEBO visitor counter error:', error);
         });
 
 })();
 
-  
-  
-  
-  
-  
+});
