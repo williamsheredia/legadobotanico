@@ -702,10 +702,10 @@ form.addEventListener('submit', async (e) => {
         <span style="font-size:23px;color:#A9C99A;">♧</span>
         <div>
             <div style="font-size:13px;color:#D7E5D0;">
-                Community that visits us
+                Notre communauté nous rend visite
             </div>
             <div style="font-size:11px;color:#AFC7A5;">
-                Growing together
+                Grandissons ensemble
             </div>
         </div>
         <strong id="alebo-visitor-count"
