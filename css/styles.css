@@ -252,8 +252,39 @@ a {
     white-space: nowrap;
   }
 
+  /* Selector flotante independiente del menú superior */
   .language-selector {
-    flex-shrink: 0;
+    position: fixed;
+    top: 96px;
+    right: 20px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 76px;
+    margin: 0;
+    padding: 8px 6px;
+    border: 1px solid #ffffff55;
+    border-radius: 14px;
+    background: rgba(13, 33, 26, 0.82);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px #0002;
+    font-size: 0.78rem;
+  }
+
+  .language-option {
+    display: flex;
+    justify-content: flex-start;
+    min-height: 30px;
+    padding: 6px 7px;
+    font-family: "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    white-space: nowrap;
+  }
+
+  .language-option.active {
+    background: #ffffff;
+    color: var(--deep);
   }
 }
 
