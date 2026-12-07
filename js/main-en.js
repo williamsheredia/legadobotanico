@@ -283,7 +283,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'No se pudo enviar la propuesta de alianza.'
+          resultado.message || 'We could not submit the partnership proposal.'
         );
       }
 
@@ -718,7 +718,7 @@ form.addEventListener('submit', async (e) => {
     fetch('https://legadobotanico.goatcounter.com/counter/TOTAL.json')
         .then(response => {
             if (!response.ok) {
-                throw new Error('No se pudo consultar el contador');
+                throw new Error('Could not retrieve the visitor counter');
             }
             return response.json();
         })
