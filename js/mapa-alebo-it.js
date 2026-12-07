@@ -171,7 +171,7 @@
     cerroTerritoryLayer.addLayer(interventionTag);
 
     const cerroPanel = L.DomUtil.create("div", "alebo-cerro-panel");
-    cerroPanel.setAttribute("aria-label", "Información del Progetto forestale Cerro La Milla");
+    cerroPanel.setAttribute("aria-label", "Informazioni sul progetto forestale Cerro La Milla");
     cerroPanel.innerHTML = `
       <button type="button" class="alebo-cerro-panel-close" aria-label="Chiudi la presentazione">&times;</button>
       <span class="alebo-cerro-kicker">Kawsay Ñan · Sentieri di vita</span>
