@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Legado Botánico — restauration écologique, foresterie urbaine, jardins communautaires et bénévolat à San Martín de Porres, Lima, Pérou.">
+  <title>Legado Botánico | Restauration écologique</title>
+
+  
+  <link rel="icon" href="../assets/favicon_1.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../css/styles.css">
+
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/mapa-alebo.css">
+
+  <!-- SEO / Open Graph -->
+  <meta property="og:title" content="Legado Botánico — Asociación ALEBO">
+  <meta property="og:description" content="Restauración ecológica, forestación y biohuertos en San Martín de Porres.">
+  <meta property="og:image" content="assets/logo-large-sf-2.png">
+
+
+
+</head>
+
+
+
+<body>
+
+<!-- ENCABEZADO / NAVEGACIÓN -->
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="index.html#inicio">
+      <img src="../assets/logo-large-sf-2.png" alt="Logo de Legado Botánico" class="brand-logo">
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu de navigation">
+      <i></i><i></i><i></i>
+    </button>
+
+    <div class="nav-links" id="menu">
+      <a href="index.html#inicio" style="color: #76d577; font-weight: 700;">Accueil</a>
+
+      <div class="dropdown">
+        <div class="dropdown-trigger">À propos <span class="arrow">▾</span></div>
+        <div class="dropdown-menu">
+          <a href="../quienes-somos.html">Notre identité</a>
+          <a href="../equipo.html">Équipe</a>
+          <a href="../politicas.html">Politiques</a>
+        </div>
+      </div>
+
+      <!-- NUEVO MENÚ DESPLEGABLE: NUESTRO TRABAJO -->
+      <div class="dropdown">
+        <div class="dropdown-trigger">Nos actions <span class="arrow">▾</span></div>
+        <div class="dropdown-menu">
+          <a href="../programas.html">Programmes</a>  
+	  <a href="index.html#proyectos">Projets</a>
+          
+          <a href="../alianzas.html">Partenariats</a>
+        </div>
+      </div>
+
+      <a href="../prensa.html">Actualités</a>
+      <a href="index.html#galeria">Galerie</a>
+      <a href="../especies.html">Espèces</a> <!-- NUEVA SECCIÓN DE ESPECIES -->
+      <a class="nav-action" href="index.html#voluntariado">Bénévolat</a>
+      <a class="nav-action nav-donate" href="index.html#aporta">Dons</a>
+      <a href="index.html#contacto">Contact</a>
+
+      <div class="language-selector" aria-label="Sélecteur de langue">
+        <a class="language-option" lang="en" href="../index.html" title="Espagnol">
+          <span class="language-flag-emoji" aria-hidden="true">🇪🇸</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Espagne"><rect width="18" height="12" fill="#AA151B"/><rect y="3" width="18" height="6" fill="#F1BF00"/></svg>
+          <span>ES</span>
+        </a>
+        <a class="language-option" lang="en" href="../en/index.html" title="Anglais">
+          <span class="language-flag-emoji" aria-hidden="true">🇬🇧</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Royaume-Uni"><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#FFF" stroke-width="3.2"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1.3"/><path d="M9 0V12M0 6H18" stroke="#FFF" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2"/></svg>
+          <span>EN</span>
+        </a>
+        <span class="language-option upcoming" lang="fr" aria-disabled="true" title="Français">
+          <span class="language-flag-emoji" aria-hidden="true">🇫🇷</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="France"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#ED2939"/></svg>
+          <span>FR</span>
+        </span>
+        <span class="language-option upcoming" lang="it" aria-disabled="true" title="Italien">
+          <span class="language-flag-emoji" aria-hidden="true">🇮🇹</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Italie"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#CE2B37"/></svg>
+          <span>IT</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+    <div class="hero-content container">
+      <p class="eyebrow">San Martín de Porres · Lima · Pérou</p>
+      <h1>Legado<br><span class="texto-resaltado">Botánico</span></h1>
+      <p class="hero-text">CONSTRUIRE UN PÉROU PLUS VERT POUR L’AVENIR.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#proyectos">Découvrir nos projets</a>
+        <a class="button secondary" href="#voluntariado">Participer</a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- PROYECTOS -->
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Nos actions</span>
+        <h2>Projets</h2>
+        <p>Trois espaces de San Martín de Porres où se rencontrent restauration écologique, biodiversité et éducation à l’environnement.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-image p1"><b>01</b></div>
+          <div class="project-body">
+            <small>Sentiers de vie · Restauration écologique</small>
+            <h3>Projet forestier Cerro La Milla</h3>
+            <p>Restauration progressive d’un écosystème urbain dégradé grâce à la restauration forestière, à la gestion des sols et à la participation communautaire.</p>
+            <a href="../proyectos/cerro-la-milla.html">Découvrir le projet <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+
+
+<article class="project-card">
+          <div class="project-image p2"><b>02</b></div>
+          <div class="project-body">
+            <small>Rivières de vie · Restauration hydrique et communautaire</small>
+            <h3>Projet Río Surco</h3>
+            <p>Site pilote du programme hydrique Rivières de vie, consacré au tronçon de l’avenue Paseo de la Castellana, entre la Vía Expresa et le Jr. Combate de Angamos.</p>
+            <a href="../proyectos/rio-surco.html">Découvrir le projet <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+
+<article class="project-card">
+          <div class="project-image p4"><b>03</b></div>
+          <div class="project-body">
+            <small>Écoles de vie · Éducation, culture et alimentation</small>
+            <h3>Projet de potager scolaire Luis Enrique X</h3>
+            <p>Un espace éducatif qui rapproche les enfants de la terre, des plantes et de la culture alimentaire.</p>
+            <a href="../proyectos/biohuerto-luis-enrique-x.html">Découvrir le projet <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image p3"><b>04</b></div>
+          <div class="project-body">
+            <small>Écoles de vie · Biodiversité et éducation à l’environnement</small>
+            <h3>Projet de jardin botanique</h3>
+            <p>Un espace vivant dédié à la biodiversité, à l’apprentissage environnemental et à la participation communautaire à San Martín de Porres.</p>
+            <a href="../proyectos/jardin-botanico.html">Découvrir le projet <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- MAPA INTERACTIVO ALEBO -->
+  <section class="section map-section" id="mapa-proyectos">
+    <div class="container">
+      <div class="section-heading map-intro">
+        <span class="eyebrow">Notre territoire</span>
+        <h2>Projets <span>on the map</span></h2>
+        <p>Découvrez les lieux où nous menons nos initiatives de restauration écologique, de préservation de la biodiversité, d’éducation à l’environnement et de restauration des milieux aquatiques.</p>
+      </div>
+
+      <div class="map-switcher" role="group" aria-label="Vues de la carte">
+        <button type="button" id="alebo-map-mode" aria-pressed="true">Carte des projets</button>
+        <button type="button" id="alebo-areas-mode" aria-pressed="false">Zones d’intervention</button>
+      </div>
+      <p class="map-status" id="alebo-map-status" aria-live="polite">Chargement de la carte des projets...</p>
+      <div id="alebo-map" class="alebo-map" role="region" aria-label="Carte interactive des projets de Legado Botánico"></div>
+      <div class="alebo-map-note">
+        <span aria-hidden="true">🌱</span>
+        <span><strong>Les informations territoriales sont en cours d’élaboration.</strong> Les marqueurs indiquent des emplacements de référence. Les zones d’intervention seront ajoutées lorsque leurs limites auront été géoréférencées et validées par ALEBO.</span>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- INSTAGRAM FEED -->
+  <section class="section cream" id="instagram">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Sur nos réseaux sociaux</span>
+        <h2>Nos actions, <span>directement sur le terrain.</span></h2>
+      </div>
+
+      <div id="insta-feed" class="insta-grid">
+        <div class="insta-loading">Chargement des dernières publications...</div>
+      </div>
+
+      <div class="insta-action">
+        <a class="button primary" href="https://www.instagram.com/pasionbotanica.pe/" target="_blank" rel="noopener noreferrer">
+          Voir sur Instagram →
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- QUIÉNES SOMOS PREÁMBULO -->
+  <section class="section" id="quienes-somos">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-text">
+          <span class="eyebrow">Identité et raison d’être</span>
+          <h2>Nous transformons des paysages dégradés en <span>lieux vivants et florissants</span></h2>
+          <p class="lead-text">
+            Au sein de l’association Legado Botánico (ALEBO), nous associons savoir-faire technique, éducation et participation communautaire pour créer les conditions favorables à l’épanouissement de la vie, même sur des sols difficiles.
+          </p>
+          <p>
+            Notre action ne se limite pas à planter des arbres. Nous réunissons géologie, botanique, gestion des sols et aménagement paysager écologique pour restaurer les versants, les terrains arides et les espaces urbains.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <strong>Nous restaurons</strong>
+              <span>Nous régénérons les sols et le couvert végétal dans les zones dégradées.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Nous sensibilisons</strong>
+              <span>Nous aidons les communautés et les établissements scolaires à participer activement à la conservation.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Nous transmettons un héritage</strong>
+              <span>Nous construisons une infrastructure verte pour les générations futures.</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 30px;">
+            <a href="../quienes-somos.html" class="button primary2">En savoir plus sur ALEBO →</a>
+          </div>
+        </div>
+
+        <div class="about-image-wrapper">
+          <img src="../assets/quienes-somos-home.jpg" alt="Bénévoles et équipe d’ALEBO sur le terrain" class="rounded-image shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+ <!-- IMPACTO -->
+  <section class="impact">
+    <div class="container">
+      <div class="section-heading light text-center">
+        <p class="eyebrow">Notre impact cumulé</p>
+        <h2>Nos actions <span>ont un impact durable.</span></h2>
+        <span class="impact-year-tag">Bilan cumulé 2024–2026</span>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-item">
+          <strong>9,363 hrs</strong>		
+          <span class="impact-label">Bénévolat hours</span>
+          <p class="impact-desc">Total des heures de travail communautaire sur le terrain, dans le cadre du projet forestier et du jardin communautaire.</p>
+        </div>
+
+        <div class="impact-item">
+          <strong>280</strong>		
+          <span class="impact-label">Arbres et plantes</span>
+          <p class="impact-desc">Variétés différentes plantées et distribuées dans les projets de l’association.</p>
+        </div>
+
+        <div class="impact-item">
+          <strong>6.17 tn</strong>
+          <span class="impact-label">Matière organique</span>
+          <p class="impact-desc">Tonnes métriques reçues et réparties entre Cerro La Milla, le jardin communautaire et le jardin botanique.</p>
+        </div>
+
+        <div class="impact-item">
+          <strong>3,341 hrs</strong>	
+          <span class="impact-label">Contribution d’ALEBO</span>
+          <p class="impact-desc">Heures apportées directement par les membres actifs de l’association.</p>
+        </div>
+
+        <div class="impact-item">
+          <strong>384+</strong>
+          <span class="impact-label">Journées de terrain</span>
+          <p class="impact-desc">Journées régulières de travail communautaire organisées tout au long de la semaine.</p>
+        </div>
+
+        <div class="impact-item">
+          <strong>350+</strong>	
+          <span class="impact-label">Bénévoles indépendants</span>
+          <p class="impact-desc">Habitants du quartier et bénévoles extérieurs ayant participé aux activités sur les collines et dans les jardins.</p>
+        </div>
+      </div>
+
+      <p class="note">Données vérifiées et consolidées à partir des registres officiels de l’association Legado Botánico.</p>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- VOLUNTARIADO -->
+  <section class="section" id="voluntariado">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Participer</p>
+        <h2>Votre temps aussi peut <span>prendre racine.</span></h2>
+        <p>Bénévolating is the main way to become part of Legado Botánico. Join our community work and ecological restoration sessions.</p>
+      </div>
+      <div class="schedule">
+        <article><small>SAMEDIS</small><h3>Jardins communautaires</h3><p>Activités communautaires et ateliers de culture.</p></article>
+        <article><small>DIMANCHES</small><h3>Cerro La Milla</h3><p>Plantation d’arbres et restauration écologique.</p></article>
+        <button type="button" class="button primary" id="btn-abrir-voluntario">Devenir bénévole</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONACIONES -->
+  <section class="section cream" id="aporta">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Participez au changement</p>
+        <h2>Contribuer ne signifie pas toujours <span>donner de l’argent.</span></h2>
+        <p>La restauration écologique a aussi besoin de plantes, de compost, de feuilles, de matière organique, de matériaux, d’outils et de bras volontaires.</p>
+      </div>
+
+      <div class="contribute-grid">
+        <article>💚<h3>Contribution financière</h3><p>Dons to sustain and expand our projects.</p></article>
+        <article>🌱<h3>Plantes et graines</h3><p>Matériel végétal pour nos projets.</p></article>
+        <article>♻️<h3>Compost et matière organique</h3><p>Feuilles, compost et autres matières organiques utiles.</p></article>
+        <article>🛠️<h3>Matériaux et outils</h3><p>Ressources pour nos activités de terrain.</p></article>
+      </div>
+
+      <div class="donate-action-wrapper">
+        <button type="button" class="button primary donate-btn-trigger" id="btn-abrir-aporte">JE SOUHAITE CONTRIBUER</button>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+<!-- GALERÍA DINÁMICA -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Histoires en images</p>
+        <h2>Galerie <span>comunitaria</span></h2>
+        <p>Suivez l’évolution de nos actions de restauration et de reboisement.</p>
+      </div>
+
+      <div class="interactive-gallery-wrapper">
+        <!-- Rejilla en Escritorio / Carrusel en Móvil -->
+        <div class="gallery-grid-layout" id="dynamic-gallery">
+          <div class="gallery-item item-main" data-index="0">
+            <img src="../assets/quienes-somos-home.jpg" alt="Activité principale de restauration">
+            <div class="gallery-caption">Restauration et entretien des sols</div>
+          </div>
+          <div class="gallery-item item-side-1" data-index="1">
+            <img src="../assets/jardin-desktop.jpg" alt="Plantation de flore indigène">
+            <div class="gallery-caption">Culture de plantes indigènes</div>
+          </div>
+          <div class="gallery-item item-side-2" data-index="2">
+            <img src="../assets/biohuerto.jpg" alt="Jardins communautaires escolares">
+            <div class="gallery-caption">Jardins communautaires Escolares</div>
+          </div>
+          <div class="gallery-item item-bottom-1" data-index="3">
+            <img src="../assets/la-milla.jpg" alt="Avancées à Cerro La Milla">
+            <div class="gallery-caption">Cerro La Milla</div>
+          </div>
+          <div class="gallery-item item-bottom-2" data-index="4">
+            <img src="../assets/reportaje_LR.webp" alt="Travail communautaire">
+            <div class="gallery-caption">Travail communautaire</div>
+          </div>
+          <div class="gallery-item item-bottom-3" data-index="5">
+            <img src="../assets/quienes-somos-home2.jpg" alt="Bénévolat activities">
+            <div class="gallery-caption">Bénévolat activities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+<!-- SECCIÓN RESUMEN DE ALIANZAS Y COLABORACIONES -->
+  <section class="section cream" id="lista-alianzas">
+    <div class="container">
+      <div class="section-heading text-center">
+        <span class="eyebrow">Réseau de soutien institutionnel</span>
+        <h2>Partenariats y <span>collaborations</span></h2>
+        <p>Nous travaillons aux côtés d’organisations, de fondations et d’entreprises engagées dans la restauration de l’environnement.</p>
+      </div>
+
+      <!-- Grupo: Partenariats stratégiques (Resumen Logos y Nombres) -->
+      <div class="partners-group">
+        <h3 class="partners-subtitle">Partenariats stratégiques</h3>
+        <div class="partners-grid partners-2">
+          
+          <div class="partner-card">
+            <img src="../assets/fas_h.png" alt="Logo Sustainable America Foundation" class="partner-logo">
+            <span>Sustainable America Foundation</span>
+          </div>
+
+          <div class="partner-card">
+            <img src="../assets/hub_2030.png" alt="Logo HUB 2030" class="partner-logo">
+            <span>HUB 2030</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Grupo: collaborations (Resumen Logos y Nombres) -->
+      <div class="partners-group" style="margin-top: 40px;">
+        <h3 class="partners-subtitle">Partenaires institutionnels</h3>
+        <div class="partners-grid partners-3">
+          
+          <div class="partner-card">
+            <img src="../assets/arbio.png" alt="Logo ONG ARBIO" class="partner-logo">
+            <span>ONG ARBIO</span>
+          </div>
+
+          <div class="partner-card">
+            <img src="../assets/aiesec.png" alt="Logo AIESEC" class="partner-logo">
+            <span>AIESEC</span>
+          </div>
+
+          <div class="partner-card">
+            <img src="../assets/serpar.png" alt="Logo SERPAR" class="partner-logo">
+            <span>SERPAR — Lima</span>
+          </div>
+
+          <div class="partner-card">
+            <img src="../assets/logo-claro-rojo.png" alt="Logo CLARO PERU" class="partner-logo">
+            <span>CLARO PERU</span>
+          </div>
+
+          <div class="partner-card">
+            <img src="../assets/logo_amazonas_color.png" alt="Logo TEXTIL EL AMAZONAS" class="partner-logo">
+            <span>TEXTIL EL AMAZONAS</span>
+          </div>
+
+	<div class="partner-card">
+            <img src="../assets/vuelve_pet.jpg" alt="Vuelve Pet" class="partner-logo">
+            <span>VUELVE PET</span>
+          </div>
+
+	<div class="partner-card">
+            <img src="../assets/vivero_los_inkas.jpg" alt="Vivero Los Inkas" class="partner-logo">
+            <span>VIVERO LOS INKAS</span>
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- Botones de Acción: Saber Más y Postular -->
+      <div style="text-align: center; margin-top: 45px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+        <a href="../alianzas.html" class="button primary" style="background: var(--forest); color: #fff;">En savoir plus sur nos partenariats →</a>
+        <button type="button" class="button primary2" id="btn-abrir-aliado">Proposer un partenariat stratégique →</button>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+  <!-- CONTACTO -->
+  <section class="section section-contacto" id="contacto">
+    <img class="gecko-bg" src="../assets/gecko.png" alt="" aria-hidden="true" />
+
+    <div class="container" style="text-align: center;">
+      <p class="eyebrow-light">Restons en contact</p>
+      <h2 class="title-light">Suivez <span>notre impact</span></h2>
+      <p class="lead-light">Suivez le président de l’association et les activités officielles de Legado Botánico sur les réseaux sociaux :</p>
+
+      <div class="social-grid">
+        <a href="https://www.facebook.com/emiliano.cacciavillani.9" target="_blank" rel="noopener noreferrer" class="social-card">
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span class="social-name">Emiliano Cacciavillani</span>
+          <span class="social-platform">Facebook</span>
+        </a>
+
+        <a href="https://www.instagram.com/pasionbotanica.pe" target="_blank" rel="noopener noreferrer" class="social-card">
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4.4m6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span class="social-name">pasionbotanica.pe</span>
+          <span class="social-platform">Instagram</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@pasionbotanica.pe" target="_blank" rel="noopener noreferrer" class="social-card">
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.56-1.31 1.53-1.33 2.53-.01.9.36 1.8 1.04 2.39.8.69 1.94.94 2.95.7 1.04-.23 1.92-.99 2.27-1.98.15-.46.21-.95.21-1.43.02-4.21.01-8.42.01-12.63z"/></svg>
+          <span class="social-name">@pasionbotanica.pe</span>
+          <span class="social-platform">TikTok</span>
+        </a>
+
+        <a href="https://youtube.com/@pasionbotanicaperu" target="_blank" rel="noopener noreferrer" class="social-card">
+          <svg class="social-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span class="social-name">@pasionbotanicaperu</span>
+          <span class="social-platform">YouTube</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/51987565786?text=Hola%2C%20quisiera%20obtener%20informaci%C3%B3n%20sobre%20c%C3%B3mo%20participar%20en%20Legado%20Bot%C3%A1nico." target="_blank" rel="noopener noreferrer" aria-label="Contactez-nous sur WhatsApp" title="Contactez-nous sur WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 3.2C8.93 3.2 3.2 8.93 3.2 16c0 2.26.59 4.38 1.71 6.25L3.2 28.8l6.72-1.67A12.72 12.72 0 0 0 16 28.8c7.07 0 12.8-5.73 12.8-12.8S23.07 3.2 16 3.2Zm0 23.3c-2.04 0-4.04-.55-5.78-1.59l-.41-.24-3.99.99 1.06-3.88-.27-.43A10.6 10.6 0 1 1 16 26.5Zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.57-1.88-1.75-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/>
+  </svg>
+</a>
+
+
+
+
+
+<!-- MODALES FLOTANTES GLOBALES -->
+
+
+
+<div class="modal-overlay" id="modal-voluntario" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="modal-voluntario-titulo">
+    <button type="button" class="modal-close" id="btn-cerrar-voluntario" aria-label="Fermer la fenêtre">&times;</button>
+    <div class="form-header">
+      <h3 id="modal-voluntario-titulo">Rejoindre la communauté bénévole 🌱</h3>
+      <p>Remplissez ce formulaire afin que nous connaissions vos disponibilités et puissions vous proposer des activités adaptées.</p>
+    </div>
+    <form name="voluntarios" method="POST" data-netlify="true" class="legado-form">
+      <input type="hidden" name="form-name" value="voluntarios" />
+      <div class="form-grid">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-nombre">Nom complet *</label>
+            <input type="text" id="vol-nombre" name="nombre" required placeholder="Votre nom complet">
+          </div>
+          <div class="form-group">
+            <label for="vol-distrito">District de résidence *</label>
+            <input type="text" id="vol-distrito" name="distrito" required placeholder="ex. : San Martín de Porres, Los Olivos…">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-email">Adresse e-mail *</label>
+            <input type="email" id="vol-email" name="email" required placeholder="tu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="vol-telefono">Téléphone / WhatsApp *</label>
+            <input type="tel" id="vol-telefono" name="telefono" required placeholder="+51 999 999 999">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-edad">Âge *</label>
+            <input type="number" id="vol-edad" name="edad" required placeholder="ex. : 25" min="12" max="99">
+          </div>
+          <div class="form-group">
+            <label for="vol-profesion">Profession ou activité</label>
+            <input type="text" id="vol-profesion" name="profesion" placeholder="ex. : étudiant, ingénieur, esthéticienne…">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="vol-movilidad">Disposez-vous de votre propre moyen de transport ? *</label>
+            <select id="vol-movilidad" name="movilidad_propia" required>
+              <option value="" disabled selected>Sélectionnez une option</option>
+              <option value="No">No</option>
+              <option value="Sí (Auto)">Oui (voiture)</option>
+              <option value="Yes (Moto/Bicicleta)">Oui (moto / vélo)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vol-disponibilidad">Jours et horaires disponibles *</label>
+            <input type="text" id="vol-disponibilidad" name="disponibilidad" required placeholder="ex. : samedi matin / toute la journée du dimanche">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vol-capacidad-fisica">Quel type de travail sur le terrain seriez-vous le plus à l’aise pour effectuer ? *</label>
+          <select id="vol-capacidad-fisica" name="tipo_labor_preferida" required>
+            <option value="" disabled selected>Sélectionnez le niveau d’effort physique</option>
+            <option value="Poca fuerza: Limpieza, recolección de sustrato y epífitas">Tâches légères (ramassage des déchets, collecte de terre ou de substrat, rassemblement de matériaux)</option>
+            <option value="Mediana fuerza: Cargar pedregal y nivelar andenes">Tâches modérées (nivellement de terrasses, déplacement de matériaux légers)</option>
+            <option value="Gran fuerza: Picar rocas, pircados, mover rocas grandes y sacos">Tâches physiques (concassage de roches, déplacement de grosses pierres, transport de sacs ou de bois)</option>
+            <option value="Redes sociales y difusión comunitaria">Communication sur les réseaux sociaux et mobilisation communautaire</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vol-mensaje">Commentaires complémentaires / Compétences particulières</label>
+          <textarea id="vol-mensaje" name="comentario" rows="3" placeholder="Indiquez toute autre information qui pourrait nous être utile…"></textarea>
+        </div>
+        <button type="submit" class="button primary btn-submit-form" style="background: var(--ochre);">Envoyer l’inscription comme bénévole</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="modal-overlay" id="modal-aporte" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="modal-aporte-titulo">
+    <button type="button" class="modal-close" id="btn-cerrar-aporte" aria-label="Fermer la fenêtre">&times;</button>
+    <div class="form-header">
+      <h3 id="modal-aporte-titulo">Formulaire de contribution 💚</h3>
+      <p>Indiquez comment vous souhaitez contribuer et nous vous contacterons pour organiser cela.</p>
+    </div>
+    <form name="donaciones" method="POST" data-netlify="true" class="legado-form">
+      <input type="hidden" name="form-name" value="donaciones" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="don-nombre">Nom ou organisation *</label>
+          <input type="text" id="don-nombre" name="nombre" required placeholder="Votre nom ou celui de votre organisation">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="don-email">Adresse e-mail *</label>
+            <input type="email" id="don-email" name="email" required placeholder="tu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="don-telefono">Téléphone / WhatsApp *</label>
+            <input type="tel" id="don-telefono" name="telefono" required placeholder="+51 999 999 999">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label-title">Quel type de contribution souhaitez-vous apporter ? (Plusieurs choix possibles)</label>
+          <div class="checkbox-options">
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Aporte economico"><span>💚 <b>Contribution financière:</b> Pour soutenir et développer nos projets.</span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Plantes et graines"><span>🌱 <b>Plantes et graines:</b> Matériel végétal pour nos projets.</span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Compost y materia organica"><span>♻️ <b>Compost et matière organique:</b> Feuilles, compost et autres matières organiques utiles.</span></label>
+            <label class="checkbox-card"><input type="checkbox" name="tipo_aporte[]" value="Matériaux et outils"><span>🛠️ <b>Matériaux et outils:</b> Ressources pour nos activités de terrain.</span></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="don-detalle">Détails de la contribution / Message</label>
+          <textarea id="don-detalle" name="detalle" rows="3" placeholder="Ex. : Je dispose de 5 sacs de compost / Je souhaite effectuer un dépôt Yape ou un virement…"></textarea>
+        </div>
+        <button type="submit" class="button primary btn-submit-form">Envoyer la proposition de contribution</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+<!-- MODAL EMERGENTE DE POSTULACIÓN DE ALIADOS -->
+<div class="modal-overlay" id="modal-aliado" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="modal-aliado-titulo">
+    <button type="button" class="modal-close" id="btn-cerrar-aliado" aria-label="Fermer la fenêtre">&times;</button>
+    
+    <div class="form-header">
+      <h3 id="modal-aliado-titulo">Proposer un partenariat stratégique 🤝</h3>
+      <p>Vous représentez une ONG, un établissement d’enseignement, une entreprise ou un organisme public ? Remplissez ce formulaire pour engager un dialogue institutionnel.</p>
+    </div>
+
+    <form name="alianzas" method="POST" data-netlify="true" class="legado-form">
+      <input type="hidden" name="form-name" value="alianzas" />
+
+      <div class="form-grid">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="aliado-org">Nom de l’organisation / institution *</label>
+            <input type="text" id="aliado-org" name="organizacion" required placeholder="Ej: Fundación / Empresa / ONG">
+          </div>
+          <div class="form-group">
+            <label for="aliado-tipo">Type d’organisation *</label>
+            <select id="aliado-tipo" name="tipo_organizacion" required>
+              <option value="" disabled selected>Sélectionnez une option</option>
+              <option value="ONG / Asociación Sin Fines de Lucro">ONG / Association à but non lucratif</option>
+              <option value="Empresa Privada / RSE">Entreprise privée / RSE</option>
+              <option value="Institución Educativa / Universidad">Établissement d’enseignement / Université</option>
+              <option value="Entidad Pública / Municipalidad">Organisme public / Municipalité</option>
+              <option value="Colectivo Ciudadano">Collectif citoyen</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="aliado-contacto">Nom du représentant *</label>
+            <input type="text" id="aliado-contacto" name="representante" required placeholder="Nombre y cargo">
+          </div>
+          <div class="form-group">
+            <label for="aliado-email">Adresse e-mail institutionnelle *</label>
+            <input type="email" id="aliado-email" name="email" required placeholder="contacto@organizacion.org">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="aliado-telefono">Téléphone / WhatsApp *</label>
+            <input type="tel" id="aliado-telefono" name="telefono" required placeholder="+51 999 999 999">
+          </div>
+          <div class="form-group">
+  <label for="aliado-web">Site web / Réseaux sociaux</label>
+  <input type="text" id="aliado-web" name="sitio_web" placeholder="https://miorganizacion.org o nombre de red social">
+</div>
+        </div>
+
+        <div class="form-group">
+          <label for="aliado-propuesta">Proposition de collaboration / Domaine d’intérêt *</label>
+          <textarea id="aliado-propuesta" name="propuesta" rows="4" required placeholder="Décrivez brièvement la manière dont vous souhaiteriez collaborer avec Legado Botánico (ex. : projets de RSE, accord universitaire, don de ressources, etc.)."></textarea>
+        </div>
+
+        <button type="submit" class="button primary btn-submit-form">Envoyer la proposition de partenariat</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- FIN MODAL EMERGENTE DE ALIADOS -->
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col brand-col">
+
+      <img src="../assets/logo-large-sf-2-footer.png" alt="Logo de Legado Botánico" class="brand-logo-footer">
+
+      <p class="footer-text">Restauration écologique · Communauté · Avenir</p>
+      <p class="location">San Martín de Porres · Lima, Peru</p>
+      <div class="footer-buttons">
+        <button type="button" class="btn-primary" id="btn-abrir-aporte-footer">JE SOUHAITE CONTRIBUER</button>
+        <button type="button" class="btn-secondary" id="btn-abrir-voluntario-footer">Devenir bénévole</button>
+      </div>
+    </div>
+    <div class="footer-col nav-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#proyectos">Projets</a></li>
+        <li><a href="../quienes-somos.html">À propos</a></li>
+        <li><a href="../alianzas.html">Partenariats</a></li>
+        <li><a href="../prensa.html">Actualités</a></li>
+      </ul>
+    </div>
+    <div class="footer-col newsletter-col">
+      <h4>Actualitésletter</h4>
+      <p>Recevez des nouvelles de nos activités de restauration.</p>
+      <form name="boletin" method="POST" data-netlify="true" class="newsletter-form">
+        <input type="hidden" name="form-name" value="boletin" />
+        <input type="email" name="email" placeholder="Votre adresse e-mail" required />
+        <button type="submit">S’inscrire</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Association Legado Botánico.</p>
+    <p>© <span id="year"></span> ALEBO. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script src="../js/main-fr.js?v=1"></script>
+<script src="../js/mapa-alebo-fr.js"></script>
+
+</body>
+</html>
