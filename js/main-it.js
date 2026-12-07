@@ -435,14 +435,14 @@ form.addEventListener('submit', async (e) => {
         `;
 
       } catch (error) {
-        alert(error.message || 'Si è verificato un errore durante l'iscrizione.');
+        alert(error.message || 'Si è verificato un errore durante la registrazione.');
 
         if (botonEnviar) {
           botonEnviar.disabled = false;
           botonEnviar.textContent = 'Iscriviti';
         }
 
-        console.error('Errore durante l'iscrizione alla newsletter:', error);
+        console.error('Errore nella registrazione alla newsletter:', error);
       }
     });
   }
@@ -504,7 +504,7 @@ form.addEventListener('submit', async (e) => {
           botonEnviar.textContent = 'Invia la proposta di partnership →';
         }
 
-        console.error('Errore durante l'invio della candidatura ai programmi:', error);
+        console.error('Errore nell'invio della candidatura ai programmi:', error);
       }
     });
   }
