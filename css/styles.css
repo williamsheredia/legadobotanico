@@ -188,6 +188,14 @@ a {
 }
 
 /* Selector de idiomas */
+.language-flag-svg {
+  display: none;
+  width: 18px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 1px;
+}
+
 .language-selector {
   display: inline-flex;
   align-items: center;
@@ -275,11 +283,21 @@ a {
 
   .language-option {
     display: flex;
+    align-items: center;
     justify-content: flex-start;
+    gap: 6px;
     min-height: 30px;
     padding: 6px 7px;
     font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "DM Sans", sans-serif;
     white-space: nowrap;
+  }
+
+  .language-flag-emoji {
+    display: none;
+  }
+
+  .language-flag-svg {
+    display: inline-block;
   }
 
   .language-option.active {
