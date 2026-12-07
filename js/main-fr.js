@@ -170,7 +170,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'We couldn\'t submit your registration.'
+          resultado.message || 'Votre inscription n’a pas pu être envoyée.'
         );
       }
 
@@ -196,7 +196,7 @@ form.addEventListener('submit', async (e) => {
         botonEnviar.textContent = 'Envoyer l’inscription comme bénévole';
       }
 
-      console.error('Error al enviar voluntariado:', error);
+      console.error('Erreur lors de l’envoi de l’inscription bénévole :', error);
     }
 
     return;
@@ -227,7 +227,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'We couldn\'t submit your proposal.'
+          resultado.message || 'Votre proposition n’a pas pu être envoyée.'
         );
       }
 
@@ -253,7 +253,7 @@ form.addEventListener('submit', async (e) => {
         botonEnviar.textContent = 'Envoyer la proposition de contribution';
       }
 
-      console.error('Error al enviar donaciones:', error);
+      console.error('Erreur lors de l’envoi de la contribution :', error);
     }
 
     return;
@@ -312,7 +312,7 @@ form.addEventListener('submit', async (e) => {
         botonEnviar.textContent = 'Envoyer la proposition de partenariat';
       }
 
-      console.error('Error al enviar alianzas:', error);
+      console.error('Erreur lors de l’envoi du partenariat :', error);
     }
 
     return;
@@ -355,7 +355,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aporte',
     'donaciones',
     'Merci pour votre proposition !',
-    'We\'ve received your information. We\'ll contact you soon to coordinate.',
+    'Nous avons bien reçu vos informations. Nous vous contacterons bientôt pour organiser cela.',
     'btn-abrir-aporte-footer'
   );
 
@@ -365,7 +365,7 @@ form.addEventListener('submit', async (e) => {
     'modal-voluntario',
     'voluntarios',
     'Bienvenue dans notre communauté !',
-    'Your volunteer registration has been submitted successfully. We\'ll contact you soon to coordinate your participation.',
+    'Votre inscription comme bénévole a bien été envoyée. Nous vous contacterons bientôt pour organiser votre participation.',
     'btn-abrir-voluntario-footer'
   );
 
@@ -375,7 +375,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aliado',
     'alianzas',
     'Merci pour votre proposition de partenariat !',
-    'We\'ve received your organization\'s proposal. We\'ll be in touch soon to begin the conversation.'
+    'Nous avons bien reçu la proposition de votre organisation. Nous vous contacterons bientôt pour engager la discussion.'
   );
 
   // Cierre con la tecla ESC
@@ -442,7 +442,7 @@ form.addEventListener('submit', async (e) => {
           botonEnviar.textContent = 'S’inscrire';
         }
 
-        console.error('Error en suscripción:', error);
+        console.error('Erreur lors de l’inscription à la lettre d’information :', error);
       }
     });
   }
@@ -480,7 +480,7 @@ form.addEventListener('submit', async (e) => {
 
         if (!response.ok || resultado.success !== true) {
           throw new Error(
-            resultado.message || 'We couldn\'t submit your proposal.'
+            resultado.message || 'Votre proposition n’a pas pu être envoyée.'
           );
         }
 
@@ -504,7 +504,7 @@ form.addEventListener('submit', async (e) => {
           botonEnviar.textContent = 'Envoyer la proposition de partenariat →';
         }
 
-        console.error('Error al enviar postulación a programas:', error);
+        console.error('Erreur lors de l’envoi de la candidature aux programmes :', error);
       }
     });
   }
@@ -598,7 +598,7 @@ form.addEventListener('submit', async (e) => {
       lightbox.setAttribute('aria-hidden', 'true');
       lightbox.innerHTML = `
         <div class="lightbox-content">
-          <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+          <button type="button" class="lightbox-close" aria-label="Fermer l’image">&times;</button>
           <img src="" alt="" class="lightbox-img">
           <div class="lightbox-caption"></div>
         </div>
