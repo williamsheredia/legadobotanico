@@ -246,7 +246,7 @@ form.addEventListener('submit', async (e) => {
       exitoContainer.style.display = 'block';
 
     } catch (error) {
-      alert(error.message || 'Si è verificato un errore durante l'invio della proposta.');
+      alert(error.message || 'Si è verificato un errore nel trasmettere la proposta.');
 
       if (botonEnviar) {
         botonEnviar.disabled = false;
@@ -497,7 +497,7 @@ form.addEventListener('submit', async (e) => {
         `;
 
       } catch (error) {
-        alert(error.message || 'Si è verificato un errore durante l'invio della proposta.');
+        alert(error.message || 'Si è verificato un errore nel trasmettere la proposta.');
 
         if (botonEnviar) {
           botonEnviar.disabled = false;
