@@ -9,9 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Efecto traslúcido en scroll
   if (header) {
-    window.addEventListener('scroll', () => {
+    const updateHeaderState = () => {
       header.classList.toggle('scrolled', window.scrollY > 30);
-    });
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
   }
 
   // Apertura y cierre del menú móvil
