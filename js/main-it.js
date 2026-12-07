@@ -189,14 +189,14 @@ form.addEventListener('submit', async (e) => {
       exitoContainer.style.display = 'block';
 
     } catch (error) {
-      alert(error.message || 'Si è verificato un errore durante l'invio della candidatura.');
+      alert(error.message || 'Si è verificato un errore durante la trasmissione della candidatura.');
 
       if (botonEnviar) {
         botonEnviar.disabled = false;
         botonEnviar.textContent = 'Invia la candidatura come volontario';
       }
 
-      console.error('Errore nell'invio della candidatura come volontario:', error);
+      console.error('Errore nella trasmissione della candidatura come volontario:', error);
     }
 
     return;
@@ -253,7 +253,7 @@ form.addEventListener('submit', async (e) => {
         botonEnviar.textContent = 'Envoyer la proposition de contribution';
       }
 
-      console.error('Errore durante l'invio del contributo:', error);
+      console.error('Errore durante la trasmissione del contributo:', error);
     }
 
     return;
@@ -305,14 +305,14 @@ form.addEventListener('submit', async (e) => {
       exitoContainer.style.display = 'block';
 
     } catch (error) {
-      alert(error.message || 'Si è verificato un errore durante l'invio della proposta di partnership.');
+      alert(error.message || 'Si è verificato un errore durante la trasmissione della proposta di partnership.');
 
       if (botonEnviar) {
         botonEnviar.disabled = false;
         botonEnviar.textContent = 'Envoyer la proposition de partenariat';
       }
 
-      console.error('Errore durante l'invio della partnership:', error);
+      console.error('Errore durante la trasmissione della partnership:', error);
     }
 
     return;
