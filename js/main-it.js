@@ -170,7 +170,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'Votre inscription n’a pas pu être envoyée.'
+          resultado.message || 'Non è stato possibile inviare la candidatura.'
         );
       }
 
@@ -189,14 +189,14 @@ form.addEventListener('submit', async (e) => {
       exitoContainer.style.display = 'block';
 
     } catch (error) {
-      alert(error.message || 'Une erreur s’est produite lors de l’envoi de votre inscription.');
+      alert(error.message || 'Si è verificato un errore durante l'invio della candidatura.');
 
       if (botonEnviar) {
         botonEnviar.disabled = false;
-        botonEnviar.textContent = 'Envoyer l’inscription comme bénévole';
+        botonEnviar.textContent = 'Invia la candidatura come volontario';
       }
 
-      console.error('Erreur lors de l’envoi de l’inscription bénévole :', error);
+      console.error('Errore nell'invio della candidatura come volontario:', error);
     }
 
     return;
@@ -253,7 +253,7 @@ form.addEventListener('submit', async (e) => {
         botonEnviar.textContent = 'Envoyer la proposition de contribution';
       }
 
-      console.error('Erreur lors de l’envoi de la contribution :', error);
+      console.error('Errore durante l'invio del contributo:', error);
     }
 
     return;
@@ -286,7 +286,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'La proposition de partenariat n’a pas pu être envoyée.'
+          resultado.message || 'Non è stato possibile inviare la proposta di partnership.'
         );
       }
 
@@ -305,14 +305,14 @@ form.addEventListener('submit', async (e) => {
       exitoContainer.style.display = 'block';
 
     } catch (error) {
-      alert(error.message || 'Une erreur s’est produite lors de l’envoi de la proposition de partenariat.');
+      alert(error.message || 'Si è verificato un errore durante l'invio della proposta di partnership.');
 
       if (botonEnviar) {
         botonEnviar.disabled = false;
         botonEnviar.textContent = 'Envoyer la proposition de partenariat';
       }
 
-      console.error('Erreur lors de l’envoi du partenariat :', error);
+      console.error('Errore durante l'invio della partnership:', error);
     }
 
     return;
@@ -355,7 +355,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aporte',
     'donaciones',
     'Merci pour votre proposition !',
-    'Nous avons bien reçu vos informations. Nous vous contacterons bientôt pour organiser cela.',
+    'Abbiamo ricevuto le tue informazioni. Ti contatteremo presto per organizzare tutto.',
     'btn-abrir-aporte-footer'
   );
 
@@ -364,8 +364,8 @@ form.addEventListener('submit', async (e) => {
     'btn-cerrar-voluntario',
     'modal-voluntario',
     'voluntarios',
-    'Bienvenue dans notre communauté !',
-    'Votre inscription comme bénévole a bien été envoyée. Nous vous contacterons bientôt pour organiser votre participation.',
+    'Benvenuto nella nostra comunità!',
+    'La tua candidatura come volontario è stata inviata correttamente. Ti contatteremo presto per organizzare la tua partecipazione.',
     'btn-abrir-voluntario-footer'
   );
 
@@ -375,7 +375,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aliado',
     'alianzas',
     'Merci pour votre proposition de partenariat !',
-    'Nous avons bien reçu la proposition de votre organisation. Nous vous contacterons bientôt pour engager la discussion.'
+    'Abbiamo ricevuto la proposta della tua organizzazione. Ti contatteremo presto per avviare il dialogo.'
   );
 
   // Cierre con la tecla ESC
