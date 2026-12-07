@@ -170,7 +170,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'We couldn't submit your registration.'
+          resultado.message || 'We couldn\'t submit your registration.'
         );
       }
 
@@ -227,7 +227,7 @@ form.addEventListener('submit', async (e) => {
 
       if (!response.ok || resultado.success !== true) {
         throw new Error(
-          resultado.message || 'We couldn't submit your proposal.'
+          resultado.message || 'We couldn\'t submit your proposal.'
         );
       }
 
@@ -355,7 +355,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aporte',
     'donaciones',
     'Thank you for your offer!',
-    'We've received your information. We'll contact you soon to coordinate.',
+    'We\'ve received your information. We\'ll contact you soon to coordinate.',
     'btn-abrir-aporte-footer'
   );
 
@@ -365,7 +365,7 @@ form.addEventListener('submit', async (e) => {
     'modal-voluntario',
     'voluntarios',
     'Welcome to the community!',
-    'Your volunteer registration has been submitted successfully. We'll contact you soon to coordinate your participation.',
+    'Your volunteer registration has been submitted successfully. We\'ll contact you soon to coordinate your participation.',
     'btn-abrir-voluntario-footer'
   );
 
@@ -375,7 +375,7 @@ form.addEventListener('submit', async (e) => {
     'modal-aliado',
     'alianzas',
     'Thank you for applying to become a partner!',
-    'We've received your organization's proposal. We'll be in touch soon to begin the conversation.'
+    'We\'ve received your organization\'s proposal. We\'ll be in touch soon to begin the conversation.'
   );
 
   // Cierre con la tecla ESC
@@ -480,7 +480,7 @@ form.addEventListener('submit', async (e) => {
 
         if (!response.ok || resultado.success !== true) {
           throw new Error(
-            resultado.message || 'We couldn't submit your proposal.'
+            resultado.message || 'We couldn\'t submit your proposal.'
           );
         }
 
