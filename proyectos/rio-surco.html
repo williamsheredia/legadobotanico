@@ -356,6 +356,45 @@
       <a class="nav-action" href="../index.html#voluntariado">Voluntariado</a>
       <a class="nav-action nav-donate" href="../index.html#aporta">Donaciones</a>
       <a href="../index.html#contacto">Contacto</a>
+
+
+
+
+<!-- SELECTOR MULTILENGUAJE -->
+		
+      <div class="language-selector" aria-label="Selector de idioma">
+        <span class="language-option active" lang="es" aria-current="true">
+          <span class="language-flag-emoji" aria-hidden="true">🇪🇸</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="España"><rect width="18" height="12" fill="#AA151B"/><rect y="3" width="18" height="6" fill="#F1BF00"/></svg>
+          <span>ES</span>
+        </span>
+
+        <a class="language-option" lang="en" href="en/rio-surco.html" title="English">
+          <span class="language-flag-emoji" aria-hidden="true">🇬🇧</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Reino Unido"><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#FFF" stroke-width="3.2"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1.3"/><path d="M9 0V12M0 6H18" stroke="#FFF" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2"/></svg>
+          <span>EN</span>
+        </a>
+        
+        <a  class="language-option" lang="fr" href="fr/rio-surco.html" title="Français">
+          <span class="language-flag-emoji" aria-hidden="true">🇫🇷</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Francia"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#ED2939"/></svg>
+          <span>FR</span>
+        </a>
+        
+        <a  class="language-option" lang="it" href="it/rio-surco.html" title="Italiano">
+          <span class="language-flag-emoji" aria-hidden="true">🇮🇹</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Italia"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#CE2B37"/></svg>
+          <span>IT</span>
+        </span>
+        </a>
+
+<!-- FIN SELECTOR MULTILENGUAJE -->
+
+
+
+
+
+
     </div>
   </nav>
 </header>
@@ -492,89 +531,68 @@
   </div>
 </section>
 
-<section class="project-section alt">
-  <div class="project-inner">
-    <p class="project-kicker">Galería</p>
-    <h2>Registro fotográfico del tramo Río Surco</h2>
 
 
 
-<!--     <p class="project-copy" style="margin-bottom:0;">Seis espacios habilitados para incorporar las fotografías de campo de las jornadas de limpieza, carteles de sensibilización y recuperación del entorno.</p>
--->
+    
+<!-- GALERÍA DINÁMICA -->
 
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Galería</p>
+        <h2>Registro fotográfico del tramo Río Surco</span></h2>
+        <p>Unidos por un Surco más limpio y verde</p>
+      </div>
 
-    <div class="gallery-6-grid">
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-1.jpg" alt="Registro fotográfico 1 del tramo Río Surco" onerror="this.style.display='none'">
+      <div class="interactive-gallery-wrapper">
+        <!-- Rejilla en Escritorio / Carrusel en Móvil -->
+
+        <div class="gallery-grid-layout" id="dynamic-gallery">
+
+          <div class="gallery-item item-main" data-index="0">
+            <img src="../assets/rio-surco6.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption">Vista general del tramo en Av. Paseo de la Castellana.</div>
+          </div>
+
+          <div class="gallery-item item-side-1" data-index="1">
+            <img src="../assets/rio-surco3.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption">Con el cause limpio la fauna vuelve y hace vida.</div>
+          </div>
+
+          <div class="gallery-item item-side-2" data-index="2">
+            <img src="../assets/rio-surco1.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption">Trabajo comunitario y voluntariado en el entorno.</div>
+          </div>
+
+          <div class="gallery-item item-bottom-1" data-index="3">
+            <img src="../assets/rio-surco4.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption">Pintado de carteles de sensibilización ambiental.</div>
+          </div>
+
+          <div class="gallery-item item-bottom-2" data-index="4">
+            <img src="../assets/rio-surco5.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption"> Recuperación y acondicionamiento de áreas aledañas.</div>
+          </div>
+
+          <div class="gallery-item item-bottom-3" data-index="5">
+            <img src="../assets/rio-surco2.jpg" alt="Registro fotográfico">
+            <div class="gallery-caption"> Limpieza de cauce y retiro de residuos sólidos.</div>
+          </div>
+
         </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 01</strong>
-          Vista general del tramo en Av. Paseo de la Castellana.
-        </figcaption>
-      </figure>
-
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-2.jpg" alt="Registro fotográfico 2 de limpieza de cauce" onerror="this.style.display='none'">
-        </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 02</strong>
-          Limpieza de cauce y retiro de residuos sólidos.
-        </figcaption>
-      </figure>
-
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-3.jpg" alt="Registro fotográfico 3 de áreas aledañas" onerror="this.style.display='none'">
-        </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 03</strong>
-          Recuperación y acondicionamiento de áreas aledañas.
-        </figcaption>
-      </figure>
-
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-4.jpg" alt="Registro fotográfico 4 de carteles de sensibilización" onerror="this.style.display='none'">
-        </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 04</strong>
-          Pintado de carteles de sensibilización ambiental.
-        </figcaption>
-      </figure>
-
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-5.jpg" alt="Registro fotográfico 5 de voluntariado en acción" onerror="this.style.display='none'">
-        </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 05</strong>
-          Trabajo comunitario y voluntariado en el entorno.
-        </figcaption>
-      </figure>
-
-      <figure class="gallery-photo-card">
-        <div class="gallery-photo-frame">
-          <img src="../assets/rio-surco-6.jpg" alt="Registro fotográfico 6 de conservación del entorno" onerror="this.style.display='none'">
-        </div>
-        <figcaption class="gallery-photo-caption">
-          <strong>Fotografía 06</strong>
-          Cuidado y conservación del entorno entre Vía Expresa y Angamos.
-        </figcaption>
-      </figure>
+      </div>
     </div>
+  </section>
 
-   
-
-
-  <!-- <p class="project-sources"><strong>Nota provisional:</strong> página inicial del Proyecto Río Surco (eje Ríos de Vida — Asociación Legado Botánico). Reemplaza o añade las imágenes en <code>../assets/</code> según la nomenclatura asignada (<code>rio-surco-1.jpg</code> a <code>rio-surco-6.jpg</code>).</p> -->
-  
+<!-- FIN DE GALERÍA DINÁMICA -->
 
 
 
-</div>
-</section>
+
+
+
+
 
 <a
   class="whatsapp"

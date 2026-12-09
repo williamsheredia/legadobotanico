@@ -148,6 +148,225 @@
   background: #2b5f45;
   transform: translateY(-2px);
 }
+
+
+
+
+
+
+/* ==========================================================================
+   GALERÍA GRID DINÁMICA & CARRUSEL RESPONSIVO
+   ========================================================================== */
+.interactive-gallery-wrapper {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Layout en PC / Pantallas grandes: CSS Grid 3x3 */
+.gallery-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 200px);
+  gap: 16px;
+  width: 100%;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 25px 15px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(13, 33, 26, 0.85) 100%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Asignación de posiciones exactas según el bosquejo */
+.item-main {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.item-side-1 {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.item-side-2 {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.item-bottom-1 {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+
+.item-bottom-2 {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+
+.item-bottom-3 {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+/* Modo Móvil (<= 768px): Carrusel Horizontal con Scroll Snap */
+@media (max-width: 768px) {
+  .gallery-grid-layout {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 15px;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery-item {
+    flex: 0 0 82%;
+    height: 320px;
+    scroll-snap-align: center;
+  }
+
+  .gallery-caption {
+    font-size: 0.9rem;
+    padding: 30px 18px 15px;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   VISOR / LIGHTBOX PARA AMPLIAR IMÁGENES DE LA GALERÍA
+   ========================================================================== */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 24, 18, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.gallery-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gallery-lightbox.active .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.lightbox-caption {
+  margin-top: 15px;
+  color: var(--paper);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: 600px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -45px;
+  right: -5px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--white);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .lightbox-close {
+    top: -50px;
+    right: 0px;
+  }
+}
+
+
+/* ==========================================================================
+   FIN GALERÍA GRID DINÁMICA & CARRUSEL RESPONSIVO
+   ========================================================================== */
+
+
+
+
+
+
+
+
+
+
 /* ========================================================================== */
 
 .project-stats-grid {
@@ -295,6 +514,46 @@
       <a class="nav-action" href="../index.html#voluntariado">Voluntariado</a>
       <a class="nav-action nav-donate" href="../index.html#aporta">Donaciones</a>
       <a href="../index.html#contacto">Contacto</a>
+
+
+
+
+
+<!-- SELECTOR MULTILENGUAJE -->
+		
+      <div class="language-selector" aria-label="Selector de idioma">
+        <span class="language-option active" lang="es" aria-current="true">
+          <span class="language-flag-emoji" aria-hidden="true">🇪🇸</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="España"><rect width="18" height="12" fill="#AA151B"/><rect y="3" width="18" height="6" fill="#F1BF00"/></svg>
+          <span>ES</span>
+        </span>
+
+        <a class="language-option" lang="en" href="en/cerro-la-milla.html" title="English">
+          <span class="language-flag-emoji" aria-hidden="true">🇬🇧</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Reino Unido"><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#FFF" stroke-width="3.2"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1.3"/><path d="M9 0V12M0 6H18" stroke="#FFF" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2"/></svg>
+          <span>EN</span>
+        </a>
+        
+        <a  class="language-option" lang="fr" href="fr/cerro-la-milla.html" title="Français">
+          <span class="language-flag-emoji" aria-hidden="true">🇫🇷</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Francia"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#ED2939"/></svg>
+          <span>FR</span>
+        </a>
+        
+        <a  class="language-option" lang="it" href="it/cerro-la-milla.html" title="Italiano">
+          <span class="language-flag-emoji" aria-hidden="true">🇮🇹</span>
+          <svg class="language-flag-svg" viewBox="0 0 18 12" role="img" aria-label="Italia"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#FFF"/><rect x="12" width="6" height="12" fill="#CE2B37"/></svg>
+          <span>IT</span>
+        </span>
+        </a>
+
+<!-- FIN SELECTOR MULTILENGUAJE -->
+
+
+
+
+
+
     </div>
   </nav>
 </header>
@@ -445,14 +704,62 @@
   </div>
 </section>
 
-<section class="project-section alt">
-  <div class="project-inner">
-    <p class="project-kicker">Galería</p>
-    <h2>La historia también se cuenta con imágenes</h2>
-    <div class="gallery-placeholder">◌<span>Aquí incorporaremos fotografías de campo, jornadas, biodiversidad y evolución del proyecto.</span></div>
-    <p class="project-sources"><strong>Fuentes de referencia:</strong> información publicada sobre el Proyecto Forestal Cerro La Milla y material respaldado por Emiliano Cacciavillani. Los datos dinámicos de superficie, árboles, especies y voluntariado se presentan con fecha de referencia para facilitar futuras actualizaciones.</p>
-  </div>
-</section>
+
+
+
+
+<!-- GALERÍA DINÁMICA -->
+
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Galería</p>
+        <h2>La historia <span>también se cuenta con imágenes</span></h2>
+        <p>Asi se viven nuestras jornadas de voluntariado y forestación</p>
+      </div>
+
+      <div class="interactive-gallery-wrapper">
+        <!-- Rejilla en Escritorio / Carrusel en Móvil -->
+
+        <div class="gallery-grid-layout" id="dynamic-gallery">
+
+          <div class="gallery-item item-main" data-index="0">
+            <img src="../assets/milla1.jpg" alt="Andenería">
+            <div class="gallery-caption">Andenería en proceso</div>
+          </div>
+
+          <div class="gallery-item item-side-1" data-index="1">
+            <img src="../assets/milla2.jpg" alt="Andenería">
+            <div class="gallery-caption">Andenería con vegetación</div>
+          </div>
+
+          <div class="gallery-item item-side-2" data-index="2">
+            <img src="../assets/milla3.jpg" alt="Vegetación">
+            <div class="gallery-caption">Árboles nativos</div>
+          </div>
+
+          <div class="gallery-item item-bottom-1" data-index="3">
+            <img src="../assets/milla4.jpg" alt="Poda">
+            <div class="gallery-caption">Poda vegetación frutal</div>
+          </div>
+
+          <div class="gallery-item item-bottom-2" data-index="4">
+            <img src="../assets/milla5.png" alt="Escalada">
+            <div class="gallery-caption">Prácticas de rapel</div>
+          </div>
+
+          <div class="gallery-item item-bottom-3" data-index="5">
+            <img src="../assets/milla6.jpg" alt="Jornadas de Voluntariado">
+            <div class="gallery-caption">Fin de Jornadas de Voluntariado</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- FIN DE GALERÍA DINÁMICA -->
+
 
 <a
   class="whatsapp"
@@ -470,7 +777,7 @@
 <section class="project-end">
   <p class="project-kicker" style="color:#DCCCB0">Legado Botánico</p>
   <h2>Lo que se planta hoy pertenece al mañana.</h2>
-  <p>El Cerro La Milla todavía está en construcción. Su historia también.</p>
+
   <a class="project-back" href="../index.html#proyectos">← Volver a Proyectos</a>
 </section>
 
