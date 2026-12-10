@@ -2987,7 +2987,7 @@ a {
 
 
 
-/* Globo de continentes — animación lenta del selector móvil */
+/* Globo de continentes — rotación aparente sobre el eje terrestre */
 @media (max-width: 1120px) {
   .language-switcher-toggle {
     position: relative;
@@ -3002,17 +3002,11 @@ a {
     position: absolute;
     inset: 8px;
     background: url("../assets/globe-continents.svg") center / contain no-repeat;
-    animation: alebo-globe-rotation 12s linear infinite;
-    transform-origin: center;
     pointer-events: none;
   }
 }
 
-@keyframes alebo-globe-rotation {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
+/* La animación interna del SVG se detiene con la preferencia del sistema */
 @media (prefers-reduced-motion: reduce) {
   .language-switcher-toggle::before {
     animation: none;
