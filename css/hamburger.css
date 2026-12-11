@@ -94,3 +94,76 @@
 @media (max-width: 950px) {
   .menu-toggle { display: flex; }
 }
+
+/* Apariencia navideña: activa del 1 de diciembre al 8 de enero */
+.seasonal-menu .menu-toggle {
+  isolation: isolate;
+}
+
+.seasonal-menu .menu-toggle:not(.open) i {
+  animation: seasonalBarGlow 2.8s ease-in-out infinite;
+}
+
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(1) {
+  background-color: #d94b45;
+  animation-delay: 0s;
+}
+
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(2) {
+  background-color: #78a879;
+  animation-delay: 0.25s;
+}
+
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(3) {
+  background-color: #d8b45b;
+  animation-delay: 0.5s;
+}
+
+.seasonal-menu .menu-toggle.arrow:not(.open) i {
+  background-image: none !important;
+  height: 2px;
+  transform: none;
+  opacity: 1;
+  animation: seasonalBarGlow 2.8s ease-in-out infinite;
+}
+
+.seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(1) {
+  width: 16px;
+}
+
+.seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(2) {
+  width: 22px;
+}
+
+.seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(3) {
+  width: 16px;
+}
+
+.seasonal-menu .menu-toggle::after {
+  content: "✦";
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  color: #e3c36d;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
+  animation: seasonalStar 2.2s ease-in-out infinite;
+}
+
+@keyframes seasonalBarGlow {
+  0%, 100% { opacity: 0.78; filter: brightness(0.95); }
+  50% { opacity: 1; filter: brightness(1.35); }
+}
+
+@keyframes seasonalStar {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-menu .menu-toggle:not(.open) i,
+  .seasonal-menu .menu-toggle::after {
+    animation: none !important;
+  }
+}
