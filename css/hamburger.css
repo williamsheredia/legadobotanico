@@ -120,6 +120,7 @@
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i {
+  background: none !important;
   background-image: none !important;
   height: 2px;
   transform: none;
@@ -128,14 +129,17 @@
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(1) {
+  background-color: #d94b45 !important;
   width: 16px;
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(2) {
+  background-color: #78a879 !important;
   width: 22px;
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(3) {
+  background-color: #d8b45b !important;
   width: 16px;
 }
 
