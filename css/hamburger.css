@@ -104,6 +104,10 @@
   animation: seasonalBarGlow 2.8s ease-in-out infinite;
 }
 
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(1) { width: 12px; }
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(2) { width: 17px; }
+.seasonal-menu .menu-toggle:not(.open) i:nth-child(3) { width: 22px; }
+
 .seasonal-menu .menu-toggle:not(.open) i:nth-child(1) {
   background-color: #d94b45;
   animation-delay: 0s;
@@ -130,17 +134,17 @@
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(1) {
   background-color: #d94b45 !important;
-  width: 16px;
+  width: 12px;
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(2) {
   background-color: #78a879 !important;
-  width: 22px;
+  width: 17px;
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(3) {
   background-color: #d8b45b !important;
-  width: 16px;
+  width: 22px;
 }
 
 .seasonal-menu .menu-toggle::after {
