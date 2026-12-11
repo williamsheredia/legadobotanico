@@ -1,5 +1,19 @@
 /* Componente independiente del menú hamburguesa — Legado Botánico */
 (() => {
+
+  const updateSeasonalAppearance = () => {
+    const now = new Date();
+    const month = now.getMonth(); // 0 = enero, 11 = diciembre
+    const day = now.getDate();
+    const isSeasonal = month === 11 || (month === 0 && day <= 8);
+
+    document.documentElement.classList.toggle('seasonal-menu', isSeasonal);
+  };
+
+  // Se actualiza al cargar y periódicamente, incluso si la página permanece abierta.
+  updateSeasonalAppearance();
+  window.setInterval(updateSeasonalAppearance, 60000);
+
   const initializeHamburger = () => {
     const toggleBtn = document.querySelector('.menu-toggle');
     const menuNav = document.querySelector('.nav-links');
