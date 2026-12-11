@@ -14,30 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Apertura y cierre del menú móvil
-  if (toggleBtn && menuNav) {
-    toggleBtn.addEventListener('click', () => {
-      const isOpen = menuNav.classList.toggle('open');
-      toggleBtn.setAttribute('aria-expanded', isOpen);
-      toggleBtn.classList.remove('arrow'); // Detiene la animación pendular al abrir
-    });
-
-    // Cierre al seleccionar un enlace
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuNav.classList.remove('open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Temporizador para alternar la animación de hojas en estado reposo
-    setInterval(() => {
-      if (!menuNav.classList.contains('open')) {
-        toggleBtn.classList.toggle('arrow');
-      }
-    }, 3500);
-  }
-
   // Año dinámico para el footer
   const yearEl = document.querySelector('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
