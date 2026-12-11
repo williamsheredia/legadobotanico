@@ -175,3 +175,8 @@
     animation: none !important;
   }
 }
+
+/* Mantiene la primera barra navideña fija en 6 px en todos los estados */
+.seasonal-menu .menu-toggle i:nth-child(1) {
+  width: 6px !important;
+}
