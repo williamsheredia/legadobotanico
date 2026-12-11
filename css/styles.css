@@ -365,93 +365,6 @@ a {
   border-left: 3px solid #76d577;
 }
 
-/* BOTÓN HAMBURGUESA Y MICRO-ANIMACIÓN */
-.menu-toggle {
-  display: none;
-  width: 36px;
-  height: 36px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-  position: relative;
-}
-
-.menu-toggle i {
-  display: block;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transform-origin: center;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              width 0.4s ease, 
-              background-color 0.4s ease, 
-              opacity 0.4s ease !important;
-}
-
-.menu-toggle i:nth-child(1),
-.menu-toggle i:nth-child(3) {
-  width: 16px;
-}
-
-.menu-toggle i:nth-child(2) {
-  width: 22px;
-}
-
-.menu-toggle.arrow i {
-  background: transparent !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpath fill='%2376d577' d='M0,6 C6,0 24,0 30,6 C24,12 6,12 0,6 Z'/%3E%3C/svg%3E") !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-}
-
-.menu-toggle.arrow i:nth-child(1) {
-  width: 18px;
-  height: 8px;
-  animation: planeoOndulado1 5.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite -1.0s;
-}
-
-.menu-toggle.arrow i:nth-child(2) {
-  width: 22px;
-  height: 9px;
-  animation: planeoOndulado2 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite -2.6s;
-}
-
-.menu-toggle.arrow i:nth-child(3) {
-  width: 17px;
-  height: 7.5px;
-  animation: planeoOndulado3 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite -0.5s;
-}
-
-@keyframes planeoOndulado1 {
-  0% { transform: translate3d(0px, -10px, 0) rotate(-10deg); opacity: 0; }
-  20% { opacity: 1; }
-  50% { transform: translate3d(-7px, 10px, 0) rotate(-22deg); }
-  80% { opacity: 1; }
-  100% { transform: translate3d(0px, 30px, 0) rotate(-10deg); opacity: 0; }
-}
-
-@keyframes planeoOndulado2 {
-  0% { transform: translate3d(0px, -8px, 0) rotate(8deg); opacity: 0; }
-  20% { opacity: 1; }
-  50% { transform: translate3d(7px, 12px, 0) rotate(20deg); }
-  80% { opacity: 1; }
-  100% { transform: translate3d(0px, 32px, 0) rotate(8deg); opacity: 0; }
-}
-
-@keyframes planeoOndulado3 {
-  0% { transform: translate3d(0px, -12px, 0) rotate(-12deg); opacity: 0; }
-  20% { opacity: 1; }
-  50% { transform: translate3d(-6px, 8px, 0) rotate(-24deg); }
-  80% { opacity: 1; }
-  100% { transform: translate3d(0px, 28px, 0) rotate(-12deg); opacity: 0; }
-}
-
 /* ==========================================================================
    3. SECCIONES PRINCIPALES Y GRILLAS (PC FIRST)
    ========================================================================== */
@@ -1126,10 +1039,6 @@ a {
 
 /* Breakpoint ajustado a 1120px para albergar el nuevo tamaño del logo sin desbordes */
 @media (max-width: 1120px) {
-  .menu-toggle {
-    display: flex;
-  }
-
   .nav-links {
     position: absolute;
     top: 70px;
@@ -1188,10 +1097,6 @@ a {
 
 /* Breakpoint 1: Laptops y Tablets Horizontales (<= 950px) */
 @media (max-width: 950px) {
-  .menu-toggle {
-    display: flex;
-  }
-
   .nav-links {
     position: absolute;
     top: 70px;
