@@ -134,7 +134,7 @@
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(1) {
   background-color: #d94b45 !important;
-  width: 12px;
+  width: 8px;
 }
 
 .seasonal-menu .menu-toggle.arrow:not(.open) i:nth-child(2) {
