@@ -33,30 +33,43 @@
         const ribbon = document.createElement('div');
         ribbon.className = 'seasonal-sweep__ribbon';
 
-        const particles = document.createElement('div');
-        particles.className = 'seasonal-sweep__particles';
+        const backgroundParticles = document.createElement('div');
+        backgroundParticles.className =
+          'seasonal-sweep__particles seasonal-sweep__particles--background';
+
+        const foregroundParticles = document.createElement('div');
+        foregroundParticles.className =
+          'seasonal-sweep__particles seasonal-sweep__particles--foreground';
 
         const palette = [
-          { color: 'rgba(38, 190, 76, 1)', halo: 'rgba(38, 190, 76, .78)' },
-          { color: 'rgba(220, 48, 62, 1)', halo: 'rgba(220, 48, 62, .78)' },
-          { color: 'rgba(255, 190, 54, 1)', halo: 'rgba(255, 190, 54, .76)' },
-          { color: 'rgba(91, 210, 128, 1)', halo: 'rgba(91, 210, 128, .72)' },
-          { color: 'rgba(242, 104, 111, 1)', halo: 'rgba(242, 104, 111, .74)' },
-          { color: 'rgba(224, 164, 65, 1)', halo: 'rgba(224, 164, 65, .72)' }
+          { color: 'rgba(38, 190, 76, 1)', halo: 'rgba(38, 190, 76, .86)' },
+          { color: 'rgba(220, 48, 62, 1)', halo: 'rgba(220, 48, 62, .86)' },
+          { color: 'rgba(255, 190, 54, 1)', halo: 'rgba(255, 190, 54, .84)' },
+          { color: 'rgba(91, 210, 128, 1)', halo: 'rgba(91, 210, 128, .82)' },
+          { color: 'rgba(242, 104, 111, 1)', halo: 'rgba(242, 104, 111, .84)' },
+          { color: 'rgba(224, 164, 65, 1)', halo: 'rgba(224, 164, 65, .82)' }
         ];
 
-        // Cada partícula recibe coordenadas propias; no hay mosaicos ni filas.
-        const particleCount = window.innerWidth < 700 ? 42 : 58;
+        const isMobile = window.innerWidth < 700;
+        const foregroundCount = isMobile ? 42 : 58;
+        const backgroundCount = isMobile ? 76 : 116;
 
-        for (let i = 0; i < particleCount; i++) {
+        const addParticle = (layer, index, isBackground) => {
           const particle = document.createElement('span');
-          const isGlint = i % 6 === 0;
+          const isGlint = !isBackground && index % 6 === 0;
           const tone = palette[Math.floor(Math.random() * palette.length)];
-          particle.className = isGlint
-            ? 'seasonal-sweep__particle seasonal-sweep__particle--glint'
-            : 'seasonal-sweep__particle';
 
-          const size = isGlint ? 3.8 + Math.random() * 2 : 2.7 + Math.random() * 2;
+          particle.className = isBackground
+            ? 'seasonal-sweep__particle seasonal-sweep__particle--background'
+            : (isGlint
+                ? 'seasonal-sweep__particle seasonal-sweep__particle--glint'
+                : 'seasonal-sweep__particle');
+
+          // Las partículas del fondo son más pequeñas, pero conservan
+          // una luminosidad equivalente para dar profundidad sin apagarse.
+          const size = isBackground
+            ? 1.8 + Math.random() * 1.1
+            : (isGlint ? 3.8 + Math.random() * 2 : 2.7 + Math.random() * 2);
           const duration = 1.75 + Math.random() * .35;
           const delay = Math.random() * .12;
 
@@ -68,13 +81,22 @@
           particle.style.setProperty('--duration', duration + 's');
           particle.style.setProperty('--delay', delay + 's');
           particle.style.setProperty('--drift', (-12 + Math.random() * 24) + 'px');
-          particle.style.setProperty('--peak', (isGlint ? .99 : .88 + Math.random() * .12));
+          particle.style.setProperty('--peak', isGlint ? .99 : .94 + Math.random() * .06);
 
-          particles.appendChild(particle);
+          layer.appendChild(particle);
+        };
+
+        for (let i = 0; i < backgroundCount; i++) {
+          addParticle(backgroundParticles, i, true);
+        }
+
+        for (let i = 0; i < foregroundCount; i++) {
+          addParticle(foregroundParticles, i, false);
         }
 
         overlay.appendChild(ribbon);
-        overlay.appendChild(particles);
+        overlay.appendChild(backgroundParticles);
+        overlay.appendChild(foregroundParticles);
         document.body.appendChild(overlay);
 
         const removeOverlay = () => {
