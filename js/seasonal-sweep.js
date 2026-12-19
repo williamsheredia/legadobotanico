@@ -1,6 +1,6 @@
 /* Barrido festivo de bienvenida — Legado Botánico
-   Se ejecuta una sola vez por carga, tras window.load y el primer scroll
-   posterior a esa carga. No utiliza librerías ni modifica otros scripts. */
+   Una sola ejecución por carga, después de window.load y del primer
+   scroll posterior. No utiliza librerías ni modifica otros scripts. */
 
 (() => {
   'use strict';
@@ -36,8 +36,12 @@
         const sparkles = document.createElement('div');
         sparkles.className = 'seasonal-sweep__sparkles';
 
-        ribbon.appendChild(sparkles);
+        const glints = document.createElement('div');
+        glints.className = 'seasonal-sweep__glints';
+
         overlay.appendChild(ribbon);
+        overlay.appendChild(sparkles);
+        overlay.appendChild(glints);
         document.body.appendChild(overlay);
 
         const removeOverlay = () => {
