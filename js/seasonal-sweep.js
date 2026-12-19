@@ -1,6 +1,6 @@
 /* Barrido festivo de bienvenida — Legado Botánico
-   Una sola ejecución por carga, después de window.load y del primer
-   scroll posterior. No utiliza librerías ni modifica otros scripts. */
+   Se activa una sola vez después de window.load y de una acción
+   explícita de desplazamiento del visitante. */
 
 (() => {
   'use strict';
@@ -19,11 +19,19 @@
 
   window.addEventListener('load', () => {
     let hasRun = false;
+    let touchStartY = null;
+
+    const cleanupInputListeners = () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('keydown', onKeyDown);
+    };
 
     const runSweep = () => {
       if (hasRun) return;
       hasRun = true;
-      window.removeEventListener('scroll', onFirstScroll);
+      cleanupInputListeners();
 
       window.setTimeout(() => {
         const overlay = document.createElement('div');
@@ -65,8 +73,7 @@
                 ? 'seasonal-sweep__particle seasonal-sweep__particle--glint'
                 : 'seasonal-sweep__particle');
 
-          // Las partículas del fondo son más pequeñas, pero conservan
-          // una luminosidad equivalente para dar profundidad sin apagarse.
+          // Las partículas del fondo son más pequeñas, con luminosidad equivalente.
           const size = isBackground
             ? 1.8 + Math.random() * 1.1
             : (isGlint ? 3.8 + Math.random() * 2 : 2.7 + Math.random() * 2);
@@ -108,10 +115,36 @@
       }, 150);
     };
 
-    function onFirstScroll() {
-      runSweep();
+    // La rueda o el panel táctil cuentan solo si hay desplazamiento vertical.
+    function onWheel(event) {
+      if (Math.abs(event.deltaY) > 0) runSweep();
     }
 
-    window.addEventListener('scroll', onFirstScroll, { passive: true });
+    // En móvil se exige un gesto vertical real, no el simple contacto con la pantalla.
+    function onTouchStart(event) {
+      if (event.touches && event.touches.length) {
+        touchStartY = event.touches[0].clientY;
+      }
+    }
+
+    function onTouchMove(event) {
+      if (!event.touches || !event.touches.length || touchStartY === null) return;
+      const currentY = event.touches[0].clientY;
+      if (Math.abs(currentY - touchStartY) >= 8) runSweep();
+    }
+
+    // También admite teclas habituales de desplazamiento.
+    function onKeyDown(event) {
+      const scrollKeys = [
+        'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp',
+        ' ', 'Home', 'End'
+      ];
+      if (scrollKeys.includes(event.key)) runSweep();
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
   }, { once: true });
 })();
