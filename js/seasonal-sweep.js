@@ -37,37 +37,38 @@
         particles.className = 'seasonal-sweep__particles';
 
         const palette = [
-          'rgba(48, 92, 54, .96)',
-          'rgba(150, 63, 67, .96)',
-          'rgba(197, 166, 106, .98)',
-          'rgba(224, 190, 112, .92)',
-          'rgba(117, 151, 105, .94)',
-          'rgba(191, 112, 105, .94)'
+          { color: 'rgba(38, 190, 76, 1)', halo: 'rgba(38, 190, 76, .78)' },
+          { color: 'rgba(220, 48, 62, 1)', halo: 'rgba(220, 48, 62, .78)' },
+          { color: 'rgba(255, 190, 54, 1)', halo: 'rgba(255, 190, 54, .76)' },
+          { color: 'rgba(91, 210, 128, 1)', halo: 'rgba(91, 210, 128, .72)' },
+          { color: 'rgba(242, 104, 111, 1)', halo: 'rgba(242, 104, 111, .74)' },
+          { color: 'rgba(224, 164, 65, 1)', halo: 'rgba(224, 164, 65, .72)' }
         ];
 
-        // Posiciones independientes: evita las cuadrículas de los fondos repetidos.
-        const particleCount = window.innerWidth < 700 ? 34 : 48;
+        // Cada partícula recibe coordenadas propias; no hay mosaicos ni filas.
+        const particleCount = window.innerWidth < 700 ? 42 : 58;
 
         for (let i = 0; i < particleCount; i++) {
           const particle = document.createElement('span');
-          const isGlint = i % 7 === 0;
+          const isGlint = i % 6 === 0;
+          const tone = palette[Math.floor(Math.random() * palette.length)];
           particle.className = isGlint
             ? 'seasonal-sweep__particle seasonal-sweep__particle--glint'
             : 'seasonal-sweep__particle';
 
-          const size = isGlint ? 2.8 + Math.random() * 1.5 : 1.8 + Math.random() * 1.8;
-          const duration = 1.15 + Math.random() * .65;
-          const delay = Math.random() * .38;
+          const size = isGlint ? 3.8 + Math.random() * 2 : 2.7 + Math.random() * 2;
+          const duration = 1.75 + Math.random() * .35;
+          const delay = Math.random() * .12;
 
-          particle.style.setProperty('--x', (Math.random() * 100) + '%');
-          particle.style.setProperty('--y', (Math.random() * 100) + '%');
+          particle.style.setProperty('--x', (Math.random() * 98 + 1) + '%');
+          particle.style.setProperty('--y', (Math.random() * 96 + 2) + '%');
           particle.style.setProperty('--size', size + 'px');
-          particle.style.setProperty('--tone', palette[Math.floor(Math.random() * palette.length)]);
+          particle.style.setProperty('--tone', tone.color);
+          particle.style.setProperty('--halo', tone.halo);
           particle.style.setProperty('--duration', duration + 's');
           particle.style.setProperty('--delay', delay + 's');
-          particle.style.setProperty('--drift', (-16 + Math.random() * 32) + 'px');
-          particle.style.setProperty('--glow', (isGlint ? 8 : 4) + 'px');
-          particle.style.setProperty('--peak', (isGlint ? .98 : .78 + Math.random() * .18));
+          particle.style.setProperty('--drift', (-12 + Math.random() * 24) + 'px');
+          particle.style.setProperty('--peak', (isGlint ? .99 : .88 + Math.random() * .12));
 
           particles.appendChild(particle);
         }
@@ -81,7 +82,7 @@
         };
 
         ribbon.addEventListener('animationend', removeOverlay, { once: true });
-        window.setTimeout(removeOverlay, 2400);
+        window.setTimeout(removeOverlay, 2600);
       }, 150);
     };
 
